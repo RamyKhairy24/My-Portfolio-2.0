@@ -1,52 +1,75 @@
-# Ramy Khairy — Portfolio 2.0
+# Ramy's Universe
 
-Personal portfolio website built with Next.js 15, React 19, TypeScript, Tailwind CSS 4, and Motion.
+The portfolio of Ramy Khairy, Backend & Full-Stack Engineer. Every project is a "world" you travel to through a portal.
 
-**Live:** [ramykhairy24.github.io](https://ramykhairy24.github.io) *(deploying via Vercel)*
+**Live:** https://ramykhairy.vercel.app
 
-## Tech Stack
+## Stack
 
-- **Next.js 15** — App Router, Turbopack
-- **React 19** + **TypeScript 5.8**
-- **Tailwind CSS 4** — utility-first styling via PostCSS
-- **Motion (Motion One)** — scroll-driven animations & parallax
-- **Lucide React** — icons
+- **Next.js 16** (App Router, Turbopack) · **React 19** · **TypeScript**
+- **Tailwind CSS 4** · **Motion** for animation · **Lenis** smooth scroll
+- A hand-written **WebGL** galaxy (no 3D library) with a scroll-driven camera
+- **Zod**-validated content, **jose** (JWT) admin sessions
+- Contact form via Formspree
 
-## Features
+## Where things live
 
-- Full responsive design — mobile, tablet, desktop
-- Dark / light mode toggle with `localStorage` persistence
-- Page intro animation (session-based, plays once)
-- Active nav highlighting via `IntersectionObserver`
-- Scroll progress indicator
-- Contact form (Formspree)
-- Open Graph metadata + auto-generated OG image
-- `sitemap.xml` + `robots.txt`
+| Path | What it is |
+|---|---|
+| `content/site.json` | **All the content**: profile, projects, certificates, experience, education, skills |
+| `components/universe/` | The site: `Galaxy` (WebGL), `Preloader`, `Hero`, `About`, `Worlds` (project cards), `Journey`, `Constellations` (skills), `Stars` (certificates), `Contact`, `Portal` (page transitions) |
+| `app/cv/` | Print-ready CV generated from the same content |
+| `app/admin/` + `app/api/admin/` | Admin dashboard ("Mission control") and its API |
+| `lib/schema.ts` | Content types and validation |
+| `lib/store.ts` | Saves admin edits (GitHub commit in production, local file in dev) |
+| `public/projects/` | Project screenshots and preview videos |
+| `public/brand/` | RK monogram and logo (used as CSS masks, so they can take any colour) |
 
-## Getting Started
-
-**Prerequisites:** Node.js 18+
+## Run locally
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server (http://localhost:3000)
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+cp .env.example .env.local   # set ADMIN_PASSWORD and AUTH_SECRET
+npm run dev                  # http://localhost:3000
 ```
+
+## Admin dashboard
+
+Open `/admin` and sign in with `ADMIN_PASSWORD`. You can add, edit, delete, reorder and feature projects and
+certificates, and upload images, videos and PDFs (up to 4 MB each). Press **Publish** to save.
+
+- **Locally** (`npm run dev`), Publish writes straight to `content/site.json` and `public/uploads/`.
+- **On Vercel**, Publish commits those files to GitHub and Vercel redeploys automatically; the live site updates in about a minute.
+
+Vercel environment variables (Project → Settings → Environment Variables):
+
+| Variable | Value |
+|---|---|
+| `ADMIN_PASSWORD` | The admin password |
+| `AUTH_SECRET` | 32+ random characters: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"` |
+| `GITHUB_TOKEN` | Fine-grained token for this repo only, permission **Contents: Read and write** |
+| `GITHUB_REPO` | `RamyKhairy24/My-Portfolio-2.0` |
+| `GITHUB_BRANCH` | `main` |
+
+Without `GITHUB_TOKEN` the admin on Vercel opens in read-only mode.
+
+## Updating the CV PDF
+
+The **Download CV** button serves `public/Ramy-Khairy-CV.pdf`, which is exported from the `/cv` page:
+
+```bash
+npm run dev          # in one terminal
+npm run cv:pdf       # in another; uses Edge or Chrome to print /cv to the PDF
+```
+
+Then commit the new PDF. (`/cv` itself is always up to date with the content.)
 
 ## Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start dev server with Turbopack |
-| `npm run build` | Build for production |
-| `npm start` | Start production server |
-| `npm run lint` | Lint & type check |
-
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run typecheck` | Type-check the project |
+| `npm run cv:pdf` | Export `/cv` to `public/Ramy-Khairy-CV.pdf` |

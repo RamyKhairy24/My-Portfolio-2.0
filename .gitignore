@@ -1,8 +1,16 @@
 node_modules/
+.next/
+out/
 build/
 dist/
 coverage/
 .DS_Store
 *.log
+*.tsbuildinfo
+next-env.d.ts
+.vercel
 .env*
 !.env.example
+
+# Private documents (invoice, cover letter, raw certificates) — never publish
+RamyKhairy Personal pdfs/

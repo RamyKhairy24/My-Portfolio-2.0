@@ -1,75 +1,78 @@
 import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond, Inter, Montserrat } from 'next/font/google';
 import './globals.css';
-import { ThemeProvider } from '@/components/ThemeProvider';
+import { content } from '@/lib/content';
+
+const serif = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+const wide = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-montserrat', display: 'swap' });
+const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+
+const { profile } = content;
+const SITE = profile.website;
+const DESCRIPTION = `${profile.title} in ${profile.location}. ${profile.tagline}`;
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
+  themeColor: '#06060a',
+  colorScheme: 'dark',
 };
 
-const DESCRIPTION =
-  'Backend Developer specializing in ASP.NET Core and Clean Architecture to build scalable, high-performance systems.';
-
 export const metadata: Metadata = {
-  title: 'Ramy Khairy | Backend Developer',
+  metadataBase: new URL(SITE),
+  title: {
+    default: `Ramy's Universe | ${profile.name}, ${profile.title}`,
+    template: `%s | Ramy's Universe`,
+  },
   description: DESCRIPTION,
   keywords: [
     'Ramy Khairy',
-    'Backend Developer',
+    "Ramy's Universe",
+    'Backend Engineer',
+    'Full-Stack Developer',
     'ASP.NET Core',
-    'C#',
-    '.NET',
-    'Clean Architecture',
+    'Next.js',
     'NestJS',
-    'PostgreSQL',
-    'Alexandria Egypt',
+    'Egypt',
+    'Alexandria',
   ],
-  authors: [{ name: 'Ramy Khairy' }],
-  creator: 'Ramy Khairy',
+  authors: [{ name: profile.name, url: SITE }],
+  creator: profile.name,
+  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
-    title: 'Ramy Khairy | Backend Developer',
+    url: SITE,
+    title: `Ramy's Universe | ${profile.name}`,
     description: DESCRIPTION,
-    siteName: 'Ramy Khairy Portfolio',
+    siteName: "Ramy's Universe",
     locale: 'en_US',
-    images: [
-      {
-        url: '/images/logo-wide.png',
-        width: 1920,
-        height: 1080,
-        alt: 'Ramy Khairy – Backend Developer',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ramy Khairy | Backend Developer',
+    title: `Ramy's Universe | ${profile.name}`,
     description: DESCRIPTION,
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${wide.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        {/* Anti-flash: applies saved theme class before React hydrates */}
+        {/* Returning visitors (same session) skip the intro without a flash of it */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('rk-theme');document.documentElement.classList.add(t==='light'?'light':'dark')}catch(e){document.documentElement.classList.add('dark')}})()`,
+            __html: `try{if(sessionStorage.getItem('ru-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('ru-seen')}catch(e){}`,
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100..900&display=swap"
-          rel="stylesheet"
-        />
-        <link rel="icon" type="image/png" href="/images/logo.png" />
       </head>
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

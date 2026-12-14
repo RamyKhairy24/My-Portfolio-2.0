@@ -1,131 +1,177 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Cormorant Garamond", serif;
-  --font-sans: "Inter", sans-serif;
-  --color-brand-cream: #f5f2ed;
-  --color-brand-ink: #0a0a0a;
-}
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-wide: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 
-/* Light mode — swap ink ↔ cream so every utility flips automatically */
-:root.light {
-  --color-brand-cream: #0a0a0a;
-  --color-brand-ink:   #f5f2ed;
-  --logo-filter: none;
-}
+  --color-void: #06060a;
+  --color-deep: #0b0b12;
+  --color-cream: #f5f2ed;
+  --color-gold: #c9a96e;
+  --color-gold-soft: #e6d2a8;
 
-/* Dark mode (default) */
-:root,
-:root.dark {
-  --logo-filter: invert(1);
+  --ease-cosmic: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    /* offset anchors so fixed top bar (+ Dynamic Island) doesn't cover content */
-    scroll-padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
-    /* prevent any element from causing horizontal scroll */
-    overflow-x: hidden;
+    background: var(--color-void);
+    color: var(--color-cream);
+    scroll-padding-top: 6rem;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
-
-  @media (min-width: 1024px) {
-    html {
-      scroll-padding-top: 0;
-    }
-  }
-
   body {
-    @apply bg-brand-ink text-brand-cream font-sans antialiased;
-    /* safe area for iOS notch / Dynamic Island / home indicator */
-    padding-bottom: env(safe-area-inset-bottom);
-    overflow-x: hidden;
+    @apply font-sans antialiased;
+    background: var(--color-void);
+    overflow-x: clip;
+    min-height: 100dvh;
   }
-  
-  h1, h2, h3, h4, .serif {
-    @apply font-serif;
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-void);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 3px;
   }
 }
 
-/* Custom Starfield Animation for the Portal */
-.starfield {
+html.ru-seen [data-preloader] {
+  display: none !important;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ── Brand mark: the RK monogram PNG used as a mask so it can take any colour ── */
+.rk-mark {
+  -webkit-mask: url("/brand/rk-mark.png") center / contain no-repeat;
+  mask: url("/brand/rk-mark.png") center / contain no-repeat;
+  background: currentColor;
+}
+.rk-logo {
+  -webkit-mask: url("/brand/rk-logo.png") center / contain no-repeat;
+  mask: url("/brand/rk-logo.png") center / contain no-repeat;
+  background: currentColor;
+}
+.rk-gold {
+  background: linear-gradient(115deg, #8a6a35 0%, #e9d6a8 28%, #c9a96e 45%, #fff6e0 55%, #b8935a 70%, #e6d2a8 100%);
+  background-size: 250% 100%;
+  animation: shimmer 7s var(--ease-cosmic) infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* Text with a moving champagne-gold gradient */
+.text-gold-shine {
+  background: linear-gradient(110deg, #b8935a 0%, #f3e4bf 35%, #c9a96e 55%, #fff4da 70%, #b8935a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 9s ease-in-out infinite;
+}
+
+/* Film grain */
+.grain::after {
+  content: "";
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: black;
-  z-index: 9999;
+  inset: -50%;
   pointer-events: none;
-  opacity: 0;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
 }
 
-.star {
-  position: absolute;
-  background: white;
-  border-radius: 50%;
-  opacity: 0.5;
+/* Hairline label */
+.eyebrow {
+  @apply font-wide uppercase;
+  font-size: 0.66rem;
+  letter-spacing: 0.42em;
+  font-weight: 500;
 }
 
-.vertical-text {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+/* Glass panel */
+.glass {
+  background: linear-gradient(180deg, rgba(245, 242, 237, 0.06), rgba(245, 242, 237, 0.02)), rgba(8, 8, 12, 0.72);
+  border: 1px solid rgba(245, 242, 237, 0.09);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
 }
 
-.glass-card {
-  background: rgba(245, 242, 237, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(245, 242, 237, 0.05);
-  will-change: transform;
+/* Orbit rings */
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+.animate-orbit { animation: orbit 40s linear infinite; }
+.animate-orbit-slow { animation: orbit 90s linear infinite; }
+.animate-orbit-reverse { animation: orbit 60s linear infinite reverse; }
+
+/* Planet surface drift */
+@keyframes planet-spin {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
 }
 
-.glass-card-dark {
-  background: rgba(10, 10, 10, 0.03);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(10, 10, 10, 0.05);
-  will-change: transform;
+/* Marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+/* Pulse dot */
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.6); opacity: 0; }
 }
 
-@keyframes slow-zoom {
-  from { transform: scale(1); }
-  to { transform: scale(1.1); }
-}
-
-.animate-slow-zoom {
-  animation: slow-zoom 20s infinite alternate ease-in-out;
-  will-change: transform;
-}
-
-/* ── Touch-device portal hints ────────────────────────────── */
-/* On devices with a real pointer (desktop), hide the tap hint */
+/* Touch devices: no hover overlay, show tap hint */
 @media (hover: hover) and (pointer: fine) {
-  .touch-tap-hint {
-    display: none;
-  }
+  .touch-only { display: none; }
 }
-/* On touch devices, always show the tap hint and hide hover overlay */
 @media (hover: none) {
-  .touch-visible-overlay {
-    display: none;
+  .hover-only { display: none; }
+}
+
+/* Hide native cursor where the custom cursor is active */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}
+html.has-cursor input,
+html.has-cursor textarea {
+  cursor: text;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
-}
-
-/* ── Safe-area-aware mobile header & main offset ──────────── */
-/* Outer header absorbs safe-area-inset-top so content clears the Dynamic Island */
-.mobile-safe-header {
-  padding-top: env(safe-area-inset-top, 0px);
-  /* Promote to GPU layer so the fixed header never triggers a page repaint */
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-/* Main content pushed down by header height + safe-area top */
-.main-top-offset {
-  padding-top: calc(3.5rem + env(safe-area-inset-top, 0px));
-}
-
-@media (min-width: 1024px) {
-  .main-top-offset {
-    padding-top: 0;
-  }
+  .grain::after { display: none; }
 }

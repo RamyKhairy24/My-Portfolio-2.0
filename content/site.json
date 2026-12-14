@@ -1,0 +1,481 @@
+{
+  "profile": {
+    "name": "Ramy Khairy",
+    "fullName": "Ramy Mahmoud Khairy",
+    "title": "Backend & Full-Stack Engineer",
+    "tagline": "I design and build the systems behind ambitious products: secure APIs, real-time dashboards and storefronts that scale.",
+    "summary": "Backend-focused full-stack engineer and Computer Science student. I build production systems end to end with ASP.NET Core, NestJS and Next.js, from Clean Architecture APIs and relational data models to payments, admin dashboards and bilingual interfaces, with attention to performance, security and maintainable code.",
+    "location": "Alexandria, Egypt",
+    "email": "ramykhairybuisness@gmail.com",
+    "phone": "+201515817530",
+    "whatsapp": "201515817530",
+    "linkedin": "https://linkedin.com/in/ramykhairy",
+    "github": "https://github.com/RamyKhairy24",
+    "website": "https://ramykhairy.vercel.app",
+    "cv": "/Ramy-Khairy-CV.pdf",
+    "languages": [
+      "Arabic (Native)",
+      "English (B2+, IELTS 6.5)"
+    ],
+    "focus": [
+      "Scalable backend architecture",
+      "Payments & commerce systems",
+      "ERP & workflow automation"
+    ]
+  },
+  "projects": [
+    {
+      "id": "mayfair",
+      "title": "Mayfair Straps",
+      "category": "Luxury e-commerce · London",
+      "year": "2026",
+      "role": "Design & full-stack engineering",
+      "status": "live",
+      "description": "A cinematic luxury storefront for illustrated, superknit and sport WHOOP straps, with prices in the visitor's own currency, Stripe checkout and a complete admin dashboard.",
+      "highlights": [
+        "Localised pricing: the visitor's country selects a currency, prices are converted from GBP with hourly-cached live FX rates, rounded to clean retail prices and charged in that currency through Stripe.",
+        "Stripe Checkout with worldwide shipping and promo codes; an idempotent webhook records paid orders and decrements stock.",
+        "Admin dashboard: product management with drag-and-drop image upload to Vercel Blob, order status and tracking, newsletter export and store settings.",
+        "Cinematic motion system: brand preloader, split-text reveals, pinned horizontal gallery, 3D tilt cards and smooth scroll, all respecting reduced-motion."
+      ],
+      "tags": [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Drizzle ORM",
+        "Neon Postgres",
+        "Stripe",
+        "Vercel Blob",
+        "Tailwind CSS 4",
+        "Motion"
+      ],
+      "link": "https://mayfairstrap.com",
+      "github": "",
+      "image": "/projects/mayfair.webp",
+      "video": "",
+      "mobileVideo": "/projects/mayfair-mobile.mp4",
+      "accent": "#c9a45c",
+      "planet": "#1f4a36",
+      "featured": true
+    },
+    {
+      "id": "qst",
+      "title": "QST Web App & ERP System",
+      "category": "ISO certification body · Egypt",
+      "year": "2026",
+      "role": "Full-stack engineering",
+      "status": "live",
+      "description": "A bilingual English/Arabic website and the ERP that runs an ISO certification body end to end, from a client's first quote through audits to a published, verifiable certificate.",
+      "highlights": [
+        "Public site in English and Arabic (right-to-left) with live certificate verification, quote requests, complaint tickets and a private client portal.",
+        "ERP with eight role-based permission sets covering clients, 3-year certification cycles, audits, nonconformities, technical review and certificate issuing.",
+        "Excel tracker import, man-day calculator (IAF MD 5), printable forms, payments, commissions and performance reviews.",
+        "Spam protection without CAPTCHA (honeypot, proof-of-work, timing checks), zod validation and per-IP rate limiting on every endpoint; JWT sessions and bcrypt-hashed passwords."
+      ],
+      "tags": [
+        "Next.js 16",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Zod",
+        "JWT",
+        "i18n / RTL",
+        "Vitest"
+      ],
+      "link": "https://qstglobe.com",
+      "github": "",
+      "image": "/projects/qst.webp",
+      "video": "/projects/qst-loop.mp4",
+      "mobileVideo": "",
+      "accent": "#d4a73a",
+      "planet": "#10213f",
+      "featured": true
+    },
+    {
+      "id": "gameshub",
+      "title": "GamesHub",
+      "category": "Digital gaming marketplace · Egypt",
+      "year": "2025",
+      "role": "Backend & full-stack engineering",
+      "status": "in-production",
+      "description": "A digital gaming marketplace for game accounts, boosting, in-game currencies, subscriptions and full games, priced in EGP and built on a NestJS backend with high-performance caching.",
+      "highlights": [
+        "NestJS + TypeScript API with Prisma ORM, PostgreSQL, JWT/Passport authentication and Redis caching.",
+        "Dependency-free responsive frontend in HTML5, CSS3 and vanilla JavaScript.",
+        "Containerised with Docker and Docker Compose; integrated live chat and the WhatsApp API."
+      ],
+      "tags": [
+        "NestJS",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL",
+        "Redis",
+        "JWT / Passport",
+        "Docker"
+      ],
+      "link": "https://gameshubeg.vercel.app",
+      "github": "",
+      "image": "/projects/gameshub.webp",
+      "video": "/projects/gameshub-preview.mp4",
+      "mobileVideo": "",
+      "accent": "#a855f7",
+      "planet": "#2a1250",
+      "featured": true
+    },
+    {
+      "id": "pharmacy",
+      "title": "Ahmed Gamal Pharmacy",
+      "category": "Pharmacy platform & POS · Alexandria",
+      "year": "2025",
+      "role": "Full-stack engineering",
+      "status": "live",
+      "description": "A pharmacy e-commerce site and management system: product catalogue, prescription upload, point-of-sale, inventory and an analytics dashboard in one bilingual app.",
+      "highlights": [
+        "Product catalogue, prescription upload, POS sales workflow, inventory control and order management.",
+        "Admin dashboard with sales analytics, low-stock alerts, expiry tracking and operational monitoring.",
+        "Customer, delivery and insurance workflows; installable PWA with barcode scanning."
+      ],
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "tRPC",
+        "Prisma",
+        "PostgreSQL",
+        "NextAuth",
+        "TanStack Query",
+        "PWA"
+      ],
+      "link": "https://ahmed-gamal-pharmacy-lyxm-p6bonej5a-gameshub-team.vercel.app",
+      "github": "",
+      "image": "/projects/pharmacy.webp",
+      "video": "",
+      "mobileVideo": "",
+      "accent": "#14b8a6",
+      "planet": "#0b3b44",
+      "featured": true
+    },
+    {
+      "id": "octopus",
+      "title": "Octopus",
+      "category": "Workforce performance & KPI platform",
+      "year": "2025",
+      "role": "Full-stack engineering",
+      "status": "live",
+      "description": "A workforce performance and KPI platform with real-time dashboards, AI-assisted data extraction, role-based access control and reporting tools for operational decisions.",
+      "highlights": [
+        "Real-time dashboards for workforce performance monitoring and KPI analysis.",
+        "AI-assisted data extraction that turns screenshots and documents into structured records.",
+        "Firebase-based data management with role-based access control and exportable reports."
+      ],
+      "tags": [
+        "Firebase",
+        "AI Extraction",
+        "RBAC",
+        "Dashboards",
+        "Reporting"
+      ],
+      "link": "https://octopus-self.vercel.app",
+      "github": "",
+      "image": "/pictures/Project Cards/Octopus.png",
+      "video": "",
+      "mobileVideo": "",
+      "accent": "#60a5fa",
+      "planet": "#0f2747",
+      "featured": true
+    },
+    {
+      "id": "portfolio-1",
+      "title": "My Portfolio 1.0",
+      "category": "Personal site · first edition",
+      "year": "2024",
+      "role": "Design & development",
+      "status": "live",
+      "description": "The first edition of my portfolio: a clean single-page site that showcased my early projects, skills and experience as a backend developer.",
+      "highlights": [],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Vite"
+      ],
+      "link": "https://ramykhairy24.github.io/My-Portfolio/",
+      "github": "",
+      "image": "/pictures/Project Cards/My Portfolio 1.0.png",
+      "video": "",
+      "mobileVideo": "",
+      "accent": "#e8e2d6",
+      "planet": "#2b2925",
+      "featured": false
+    }
+  ],
+  "certificates": [
+    {
+      "id": "icthub",
+      "title": "Web Development Training",
+      "issuer": "ICTHub Egypt",
+      "date": "2026",
+      "category": "professional",
+      "note": "60 practical hours · Grade: Excellent",
+      "link": "/certificates/icthub-internship.pdf",
+      "image": "/pictures/Certificates/ICTHub Internship.png"
+    },
+    {
+      "id": "cib",
+      "title": "Summer Internship Certificate",
+      "issuer": "Commercial International Bank (CIB)",
+      "date": "2025",
+      "category": "professional",
+      "note": "",
+      "link": "/certificates/cib-internship-2025.pdf",
+      "image": "/pictures/Certificates/CIB Internship.png"
+    },
+    {
+      "id": "google-ai-pro",
+      "title": "Google AI Professional Certificate",
+      "issuer": "Google",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/professional-cert/KXOQHK3IQZ73",
+      "image": "/pictures/Certificates/Google Ai Professional Certificate.png"
+    },
+    {
+      "id": "meta-backend",
+      "title": "Introduction to Back-End Development",
+      "issuer": "Meta via Coursera",
+      "date": "2024",
+      "category": "development",
+      "note": "",
+      "link": "https://coursera.org/verify/69QQUFZCBPPZ",
+      "image": "/pictures/Certificates/Introduction To Backend Development.png"
+    },
+    {
+      "id": "meta-python",
+      "title": "Programming in Python",
+      "issuer": "Meta via Coursera",
+      "date": "2024",
+      "category": "development",
+      "note": "",
+      "link": "https://coursera.org/verify/LWT0B0SEP33P",
+      "image": "/pictures/Certificates/Programming In Python.png"
+    },
+    {
+      "id": "ibm-prompt",
+      "title": "Generative AI: Prompt Engineering Basics",
+      "issuer": "IBM via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/U0JQEFH6NNTX",
+      "image": "/pictures/Certificates/Introduction To Prompt Engineering.png"
+    },
+    {
+      "id": "google-ai-fundamentals",
+      "title": "AI Fundamentals",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/3GOF13FX96AM",
+      "image": "/pictures/Certificates/Ai Fundemntals.png"
+    },
+    {
+      "id": "google-ai-apps",
+      "title": "AI for App Building",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/H2W8UECNX8CO",
+      "image": "/pictures/Certificates/Ai For In App Building.png"
+    },
+    {
+      "id": "google-ai-brainstorm",
+      "title": "AI for Brainstorming & Planning",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/NYYOYW7CQCIS",
+      "image": "/pictures/Certificates/Ai For BrainStorming And Planning.png"
+    },
+    {
+      "id": "google-ai-research",
+      "title": "AI for Research & Insights",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/G8NJ25EQ5478",
+      "image": "/pictures/Certificates/Ai For Research And Insights.png"
+    },
+    {
+      "id": "google-ai-writing",
+      "title": "AI for Writing & Communicating",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/DY1E6OSE8UZX",
+      "image": "/pictures/Certificates/Ai For Writing And Communication.png"
+    },
+    {
+      "id": "google-ai-content",
+      "title": "AI for Content Creation",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/3PCBBA4G4X3E",
+      "image": "/pictures/Certificates/Ai For Content Creation.png"
+    },
+    {
+      "id": "google-ai-data",
+      "title": "AI for Data Analysis",
+      "issuer": "Google via Coursera",
+      "date": "2024",
+      "category": "ai",
+      "note": "",
+      "link": "https://coursera.org/verify/PREDOYDTG6PN",
+      "image": "/pictures/Certificates/Ai For Data Analysis.png"
+    },
+    {
+      "id": "ielts",
+      "title": "IELTS Academic · Band 6.5",
+      "issuer": "British Council",
+      "date": "2023",
+      "category": "language",
+      "note": "Overall band 6.5",
+      "link": "/certificates/ielts-report.pdf",
+      "image": "/pictures/Certificates/IELTS Report.png"
+    }
+  ],
+  "experience": [
+    {
+      "id": "icthub",
+      "role": "Software Engineer Intern",
+      "company": "ICTHub Egypt for Technology and Training",
+      "location": "Cairo, Egypt · Remote",
+      "period": "August 2026 – September 2026",
+      "points": [
+        "Completed 60 hours of hands-on, practical training in web development, applying core front-end and back-end concepts to real project tasks.",
+        "Strengthened skills in building and structuring web pages and applications, debugging, and following industry best practices under professional guidance.",
+        "Achieved an “Excellent” grade upon completion, reflecting strong performance throughout the training period.",
+        "Gained practical exposure to real-world development workflows, bridging the gap between academic learning and industry practice."
+      ]
+    },
+    {
+      "id": "cib",
+      "role": "Software Developer Intern",
+      "company": "Commercial International Bank (CIB Egypt)",
+      "location": "Cairo, Egypt · Onsite",
+      "period": "June 2025 – July 2025",
+      "points": [
+        "Designed and developed an enterprise-grade RESTful API system using C# and .NET 8.",
+        "Implemented a layered architecture separating Controller, Service and Repository concerns.",
+        "Designed and managed the SQL Server database, including relational mapping, constraints and EF Core migrations.",
+        "Built a multithreaded automation tool for MSISDN validation and Excel processing with EPPlus and ClosedXML.",
+        "Integrated Serilog structured logging and global exception-handling middleware; documented and tested every endpoint in Postman."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "aast",
+      "degree": "Bachelor of Computer Science",
+      "school": "Arab Academy for Science & Technology",
+      "period": "2023 – Expected 2027",
+      "detail": "Alexandria, Egypt",
+      "image": "/images/arab academy for science and technology.jpg",
+      "logo": "/images/arab academy logo.jpg"
+    },
+    {
+      "id": "taymour",
+      "degree": "American Diploma",
+      "school": "Taymour English School",
+      "period": "GPA 3.8",
+      "detail": "Alexandria, Egypt",
+      "image": "/images/Taymour english school.jpg",
+      "logo": "/images/logtaymour english School logo.png"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "C#",
+        "TypeScript",
+        "JavaScript",
+        "SQL",
+        "Python",
+        "Java",
+        "Kotlin",
+        "C / C++",
+        "HTML & CSS"
+      ]
+    },
+    {
+      "category": "Backend",
+      "items": [
+        "ASP.NET Core",
+        ".NET 8",
+        "Entity Framework Core",
+        "NestJS",
+        "Node.js",
+        "REST APIs",
+        "tRPC",
+        "Prisma ORM",
+        "Drizzle ORM",
+        "Zod"
+      ]
+    },
+    {
+      "category": "Frontend",
+      "items": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Motion",
+        "Radix UI",
+        "TanStack Query",
+        "PWA",
+        "i18n & RTL"
+      ]
+    },
+    {
+      "category": "Data",
+      "items": [
+        "SQL Server",
+        "PostgreSQL",
+        "Neon",
+        "Redis",
+        "Firebase"
+      ]
+    },
+    {
+      "category": "Cloud & Tools",
+      "items": [
+        "Docker",
+        "Vercel",
+        "Vercel Blob",
+        "Stripe",
+        "Git & GitHub",
+        "Postman",
+        "Serilog",
+        "Vitest"
+      ]
+    },
+    {
+      "category": "Architecture",
+      "items": [
+        "Clean Architecture",
+        "SOLID",
+        "Design Patterns",
+        "Dependency Injection",
+        "Async & Multithreading",
+        "JWT & OAuth 2.0",
+        "Role-based Access"
+      ]
+    }
+  ]
+}
