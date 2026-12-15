@@ -98,8 +98,7 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
     >
       <button
         onClick={onClose}
-        autoFocus
-        className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 bg-void/70 text-cream backdrop-blur transition-colors hover:border-gold hover:text-gold"
+        className="absolute right-4 hidden h-12 w-12 items-center justify-center rounded-full md:flex border border-cream/30 bg-void/70 text-cream backdrop-blur transition-colors hover:border-gold hover:text-gold"
         style={{ top: 'max(env(safe-area-inset-top), 1rem)' }}
         aria-label="Close video"
       >
@@ -120,6 +119,7 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
       />
       <button
         onClick={onClose}
+        autoFocus
         className="flex flex-none items-center gap-2 rounded-full bg-cream px-7 py-3 text-[0.875rem] font-semibold text-void transition-colors hover:bg-gold-soft"
       >
         <X size={16} /> Close

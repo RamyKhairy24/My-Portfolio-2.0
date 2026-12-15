@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUp, ArrowUpRight, CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
+import { ArrowUp, ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Mail, Send } from 'lucide-react';
 import { Github, Linkedin } from './icons';
 import type { Profile } from '@/lib/schema';
 import { Reveal, SplitWords } from './primitives';
@@ -109,9 +109,53 @@ function ContactForm() {
   );
 }
 
+/** Email row: copy the address or open Gmail compose, so it works without a desktop mail app. */
+function EmailRow({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      // older browsers: fall back to a temporary text field
+      const t = document.createElement('textarea');
+      t.value = email;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand('copy');
+      t.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2200);
+  };
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent('Project enquiry')}`;
+  const btn =
+    'flex items-center gap-1.5 rounded-full border border-cream/15 px-3.5 py-2 text-[0.75rem] font-medium text-cream/80 transition-colors hover:border-gold/60 hover:text-gold-soft';
+  return (
+    <li className="py-4">
+      <div className="flex min-w-0 items-center gap-4">
+        <span className="flex-none text-cream/55">
+          <Mail size={18} />
+        </span>
+        <span className="hidden w-20 flex-none text-[0.8125rem] text-cream/45 sm:block">Email</span>
+        <a href={`mailto:${email}`} className="block min-w-0 break-all py-2 text-[0.9375rem] text-cream/90 hover:text-gold-soft">
+          {email}
+        </a>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2 pl-[2.375rem] sm:pl-[8.375rem]">
+        <button type="button" onClick={copy} className={btn} aria-live="polite">
+          {copied ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
+          {copied ? 'Copied' : 'Copy address'}
+        </button>
+        <a href={gmail} target="_blank" rel="noopener noreferrer" className={btn}>
+          <ArrowUpRight size={14} /> Open in Gmail
+        </a>
+      </div>
+    </li>
+  );
+}
+
 export function Contact({ profile }: { profile: Profile }) {
   const channels = [
-    { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: <Mail size={18} /> },
     { label: 'WhatsApp', value: profile.phone, href: `https://wa.me/${profile.whatsapp}`, icon: <WhatsAppIcon /> },
     { label: 'LinkedIn', value: 'in/ramykhairy', href: profile.linkedin, icon: <Linkedin size={18} /> },
     { label: 'GitHub', value: profile.github.replace('https://github.com/', '@'), href: profile.github, icon: <Github size={18} /> },
@@ -138,6 +182,7 @@ export function Contact({ profile }: { profile: Profile }) {
               </p>
             </Reveal>
             <ul className="mt-10 divide-y divide-cream/10 border-y border-cream/10">
+              <EmailRow email={profile.email} />
               {channels.map((c) => (
                 <li key={c.label}>
                   <a
