@@ -41,7 +41,7 @@ void main() {
   float size = aSize * uPixelRatio * (aKind > 0.5 ? 1.0 : (14.0 / -mv.z));
   gl_PointSize = clamp(size, 0.0, 48.0);
   vColor = aColor;
-  vAlpha = twinkle * (aKind > 0.5 ? 0.9 : 1.0 - smoothstep(0.04, 0.16, uScroll) * 0.74 + smoothstep(0.88, 1.0, uScroll) * 0.3);
+  vAlpha = twinkle * (aKind > 0.5 ? 0.9 : 1.0 - uScroll * 0.74);   // uScroll here = dimming amount
 }
 `;
 
@@ -154,26 +154,32 @@ function buildGalaxy(discCount: number, bgCount: number) {
   return { pos, col, size, seed, kind, total };
 }
 
-/* Where the galaxy core sits on screen as the page scrolls (NDC offsets).
-   Hero: core behind the monogram. Then it drifts aside so text stays readable. */
-const LENS: [number, number, number][] = [
-  // [scroll, x, y]
-  [0, 0, 0.36],
-  [0.08, 0, 0.36],
-  [0.2, 1.0, -0.6],
-  [0.45, 0.95, -0.7],
-  [0.62, -1.0, -0.6],
-  [0.85, -0.95, -0.7],
-  [1, 0.75, 0.55],
+/* Where the galaxy core sits on screen (NDC offsets).
+   During the hero it sits behind the monogram; within one screen of scrolling it
+   slides to the edge and dims, then wanders between the edges for the rest of the page. */
+const PAGE_LENS: [number, number, number][] = [
+  // [progress after the hero, x, y]
+  [0, 1.0, -0.62],
+  [0.4, 0.95, -0.72],
+  [0.55, -1.0, -0.62],
+  [0.85, -0.95, -0.72],
+  [1, 0.78, 0.55],
 ];
-function lensAt(s: number, small: boolean): [number, number] {
-  let i = 0;
-  while (i < LENS.length - 2 && s > LENS[i + 1][0]) i++;
-  const [s0, x0, y0] = LENS[i];
-  const [s1, x1, y1] = LENS[i + 1];
-  const t = Math.min(1, Math.max(0, (s - s0) / (s1 - s0)));
-  const e = t * t * (3 - 2 * t);
+const smooth = (t: number) => {
+  const c = Math.min(1, Math.max(0, t));
+  return c * c * (3 - 2 * c);
+};
+function lensAt(heroT: number, pageT: number, small: boolean): [number, number] {
   const k = small ? 0.9 : 1;
+  if (heroT < 1) {
+    const e = smooth(heroT);
+    return [PAGE_LENS[0][1] * e * k, 0.36 + (PAGE_LENS[0][2] - 0.36) * e];
+  }
+  let i = 0;
+  while (i < PAGE_LENS.length - 2 && pageT > PAGE_LENS[i + 1][0]) i++;
+  const [s0, x0, y0] = PAGE_LENS[i];
+  const [s1, x1, y1] = PAGE_LENS[i + 1];
+  const e = smooth((pageT - s0) / (s1 - s0));
   return [(x0 + (x1 - x0) * e) * k, y0 + (y1 - y0) * e];
 }
 
@@ -190,7 +196,11 @@ export function Galaxy() {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.innerWidth < 768;
-    const { pos, col, size, seed, kind, total } = buildGalaxy(small ? 9000 : 22000, small ? 900 : 1800);
+    // Scale the particle budget to the device so low-end phones stay smooth.
+    const cores = navigator.hardwareConcurrency || 4;
+    const lowEnd = cores <= 4 || (navigator as Navigator & { deviceMemory?: number }).deviceMemory! <= 4;
+    const disc = small ? (lowEnd ? 5000 : 8000) : lowEnd ? 12000 : 20000;
+    const { pos, col, size, seed, kind, total } = buildGalaxy(disc, small ? 700 : 1600);
 
     const compile = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -232,7 +242,7 @@ export function Galaxy() {
 
     let w = 0, h = 0, dpr = 1;
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = Math.round(w * dpr);
@@ -274,8 +284,13 @@ export function Galaxy() {
       const target3 = [s * 1.5, -0.2 - s * 0.3, 0];
       gl.uniformMatrix4fv(uView, false, lookAt(eye, target3, [0.08 * mx, 1, 0]));
       gl.uniform1f(uTime, t);
-      gl.uniform1f(uScroll, s);
-      const [lx, ly] = lensAt(s, small);
+      // hero progress in screens, then progress through the rest of the page
+      const y = window.scrollY;
+      const heroT = y / (h * 0.9);
+      const pageT = Math.min(1, Math.max(0, (y - h * 0.9) / Math.max(1, max - h * 0.9)));
+      const dim = smooth(heroT) - smooth((pageT - 0.9) / 0.1) * 0.4;
+      gl.uniform1f(uScroll, dim);
+      const [lx, ly] = lensAt(heroT, pageT, small);
       gl.uniform2f(uLens, lx, ly);
 
       gl.clear(gl.COLOR_BUFFER_BIT);

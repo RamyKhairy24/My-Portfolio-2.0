@@ -15,8 +15,8 @@ function stars(n: number) {
 }
 
 export default async function Image() {
-  const mark = await readFile(path.join(process.cwd(), 'public/brand/rk-mark-gold.png'));
-  const src = `data:image/png;base64,${mark.toString('base64')}`;
+  const svg = (await readFile(path.join(process.cwd(), 'public/brand/rk-mark.svg'), 'utf8')).replace('fill="#000"', 'fill="#e6d2a8"');
+  const src = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
   const { profile, projects } = content;
 
   return new ImageResponse(
@@ -42,7 +42,7 @@ export default async function Image() {
         <div style={{ position: 'absolute', left: 750, top: 155, width: 320, height: 320, borderRadius: 999, border: '1px dashed rgba(201,169,110,0.3)', display: 'flex' }} />
         <div style={{ position: 'absolute', left: 755, top: 160, width: 310, height: 310, borderRadius: 999, background: 'radial-gradient(circle, rgba(230,210,168,0.18), transparent 65%)', display: 'flex' }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} width={170} height={192} style={{ position: 'absolute', left: 825, top: 219 }} alt="" />
+        <img src={src} width={176} height={185} style={{ position: 'absolute', left: 822, top: 222 }} alt="" />
 
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 80px', width: 700 }}>
           <div style={{ display: 'flex', fontSize: 16, letterSpacing: 8, color: 'rgba(201,169,110,0.9)', textTransform: 'uppercase', fontFamily: 'sans-serif' }}>
@@ -56,7 +56,7 @@ export default async function Image() {
           <div style={{ display: 'flex', fontSize: 15, color: 'rgba(245,242,237,0.35)', marginTop: 14, fontFamily: 'sans-serif', letterSpacing: 2 }}>
             {projects
               .filter((p) => p.featured)
-              .slice(0, 4)
+              .slice(0, 3)
               .map((p) => p.title.split(' ')[0])
               .join('  ·  ')}
           </div>

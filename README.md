@@ -17,13 +17,14 @@ The portfolio of Ramy Khairy, Backend & Full-Stack Engineer. Every project is a 
 | Path | What it is |
 |---|---|
 | `content/site.json` | **All the content**: profile, projects, certificates, experience, education, skills |
-| `components/universe/` | The site: `Galaxy` (WebGL), `Preloader`, `Hero`, `About`, `Worlds` (project cards), `Journey`, `Constellations` (skills), `Stars` (certificates), `Contact`, `Portal` (page transitions) |
+| `components/universe/` | The site: `Galaxy` (WebGL), `Preloader`, `Hero`, `About`, `Services` (+ Process), `Worlds` (project cards), `BrandWork` (identities & films), `Journey` (experience), `Skills`, `Stars` (certificates), `Contact`, `Portal` (page transitions) |
+| `app/admin/compress.ts` | In-browser image and video compression for admin uploads |
 | `app/cv/` | Print-ready CV generated from the same content |
 | `app/admin/` + `app/api/admin/` | Admin dashboard ("Mission control") and its API |
 | `lib/schema.ts` | Content types and validation |
 | `lib/store.ts` | Saves admin edits (GitHub commit in production, local file in dev) |
 | `public/projects/` | Project screenshots and preview videos |
-| `public/brand/` | RK monogram and logo (used as CSS masks, so they can take any colour) |
+| `public/brand/` | RK monogram and logo as SVG vectors (used as CSS masks, so they can take any colour). Regenerate from the PNG with `python scripts/trace-logo.py <logo.png>` (needs `pip install potracer pillow numpy`) |
 
 ## Run locally
 
@@ -35,8 +36,16 @@ npm run dev                  # http://localhost:3000
 
 ## Admin dashboard
 
-Open `/admin` and sign in with `ADMIN_PASSWORD`. You can add, edit, delete, reorder and feature projects and
-certificates, and upload images, videos and PDFs (up to 4 MB each). Press **Publish** to save.
+Open `/admin` and sign in with `ADMIN_PASSWORD`. You can add, edit, delete, reorder and feature projects, brand & video
+work and certificates, and upload images, videos and PDFs. Press **Publish** to save.
+
+Uploads are compressed in your browser before they are sent, so you can drop in files of any size:
+
+- **Images** are resized (longest side 2400 px) and converted to WebP.
+- **Videos** are re-encoded to fit under 4 MB (longest side 1280 px, sound kept). Uploading a full brand film also
+  creates its 8-second silent preview loop automatically. This plays through the video once in real time, so keep the
+  tab open; it works in Chrome and Edge.
+- **PDFs** are uploaded as they are (4 MB limit).
 
 - **Locally** (`npm run dev`), Publish writes straight to `content/site.json` and `public/uploads/`.
 - **On Vercel**, Publish commits those files to GitHub and Vercel redeploys automatically; the live site updates in about a minute.

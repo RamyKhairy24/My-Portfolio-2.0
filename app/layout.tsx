@@ -5,12 +5,12 @@ import { content } from '@/lib/content';
 
 const serif = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+  weight: ['300', '400', '500'],
   style: ['normal', 'italic'],
   variable: '--font-cormorant',
   display: 'swap',
 });
-const wide = Montserrat({ subsets: ['latin'], weight: ['300', '400', '500', '600'], variable: '--font-montserrat', display: 'swap' });
+const wide = Montserrat({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-montserrat', display: 'swap' });
 const sans = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 const { profile } = content;

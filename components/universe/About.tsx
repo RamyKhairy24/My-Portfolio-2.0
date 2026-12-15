@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { animate, motion, useInView, useScroll, useTransform } from 'motion/react';
+import { animate, motion, useInView, useScroll, useTransform, type MotionValue } from 'motion/react';
 import type { SiteContent } from '@/lib/schema';
 import { Reveal } from './primitives';
 
@@ -11,7 +11,7 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
   const [value, setValue] = useState(0);
   useEffect(() => {
     if (!inView) return;
-    const c = animate(0, to, { duration: 1.8, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setValue(Math.round(v)) });
+    const c = animate(0, to, { duration: 1.6, ease: [0.22, 1, 0.36, 1], onUpdate: (v) => setValue(Math.round(v)) });
     return () => c.stop();
   }, [inView, to]);
   return (
@@ -23,23 +23,22 @@ function Counter({ to, suffix = '' }: { to: number; suffix?: string }) {
 }
 
 /** Each word brightens as it scrolls through the viewport. */
-function ScrollLitText({ text }: { text: string }) {
+function ScrollLitText({ text, highlight }: { text: string; highlight: RegExp }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 45%'] });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 85%', 'end 50%'] });
   const words = text.split(' ');
   return (
-    <p ref={ref} className="font-serif text-[2rem] leading-[1.15] sm:text-5xl lg:text-[3.6rem]">
+    <p ref={ref} className="font-serif text-[clamp(1.75rem,4.6vw,3.5rem)] leading-[1.18]">
       {words.map((w, i) => (
-        <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
+        <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} gold={highlight.test(w)}>
           {w}
         </Word>
       ))}
     </p>
   );
 }
-function Word({ children, progress, range }: { children: string; progress: ReturnType<typeof useScroll>['scrollYProgress']; range: [number, number] }) {
-  const opacity = useTransform(progress, range, [0.14, 1]);
-  const gold = /^(systems|scale|universe|worlds|ship|secure)/i.test(children);
+function Word({ children, progress, range, gold }: { children: string; progress: MotionValue<number>; range: [number, number]; gold: boolean }) {
+  const opacity = useTransform(progress, range, [0.18, 1]);
   return (
     <motion.span style={{ opacity }} className={`mr-[0.25em] inline-block ${gold ? 'italic text-gold-soft' : 'text-cream'}`}>
       {children}
@@ -48,59 +47,62 @@ function Word({ children, progress, range }: { children: string; progress: Retur
 }
 
 export function About({ content }: { content: SiteContent }) {
-  const { profile, projects, certificates, skills, experience } = content;
+  const { profile, projects, certificates, skills, brandWork } = content;
   const techCount = new Set(skills.flatMap((s) => s.items)).size;
   const stats = [
-    { n: projects.filter((p) => p.featured).length, label: 'Worlds launched', suffix: '' },
-    { n: certificates.length, label: 'Stars collected', suffix: '' },
-    { n: techCount, label: 'Technologies', suffix: '+' },
-    { n: experience.length, label: 'Internships', suffix: '' },
+    { n: projects.filter((p) => p.featured).length, label: 'Products launched' },
+    { n: brandWork.length, label: 'Brand & video projects' },
+    { n: certificates.length, label: 'Certificates' },
+    { n: techCount, label: 'Tools & technologies', suffix: '+' },
   ];
   const marquee = skills.flatMap((s) => s.items);
 
   return (
-    <section id="about" className="relative py-28 sm:py-40">
+    <section id="about" className="relative py-24 sm:py-36">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
-          <div className="mb-12 flex items-center gap-4">
-            <span className="h-px w-12 bg-gold/50" />
-            <span className="eyebrow text-gold/80">01 — The orbit</span>
+          <div className="mb-10 flex items-center gap-4">
+            <span className="h-px w-10 bg-gold/50" />
+            <span className="eyebrow text-gold/85">About</span>
           </div>
         </Reveal>
 
-        <ScrollLitText text="I build the systems behind the screen: APIs, data and infrastructure engineered to scale, secure by default, and crafted with the care of a luxury product. Every client gets a universe of its own." />
+        <ScrollLitText
+          highlight={/^(logo|brand|film|website|system|one|start|finish\.)/i}
+          text="Most businesses juggle a designer, a video editor and a developer. With me you get one partner for the whole journey: your logo and brand, the film that launches it, and the website or system that runs it, from the first sketch to the finish."
+        />
 
-        <div className="mt-20 grid gap-10 lg:grid-cols-12">
+        <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-12 sm:mt-20 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <p className="text-base leading-relaxed text-cream/60 sm:text-lg">{profile.summary}</p>
-            <div className="mt-8 flex flex-wrap gap-2">
-              {profile.focus.map((f) => (
-                <span key={f} className="rounded-full border border-gold/25 bg-gold/[0.06] px-4 py-2 font-wide text-[10px] uppercase tracking-[0.22em] text-gold-soft/90">
-                  {f}
-                </span>
+            <p className="text-base leading-relaxed text-cream/65 sm:text-lg">{profile.summary}</p>
+            <ol className="mt-8 divide-y divide-cream/10 border-y border-cream/10">
+              {profile.focus.map((f, i) => (
+                <li key={f} className="flex items-baseline gap-5 py-4">
+                  <span className="font-serif text-sm italic text-gold/80">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-[0.9375rem] text-cream/85">{f}</span>
+                </li>
               ))}
-            </div>
+            </ol>
           </Reveal>
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-cream/10 bg-cream/10 lg:col-span-7">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 self-start lg:col-span-6 lg:col-start-7">
             {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.08} className="bg-void/80 p-6 backdrop-blur-sm sm:p-9">
-                <div className="font-serif text-6xl font-light text-cream sm:text-7xl">
+              <Reveal key={s.label} delay={i * 0.08} className="border-t border-cream/15 pt-5">
+                <div className="font-serif text-[clamp(3rem,7vw,4.5rem)] font-light leading-none text-cream">
                   <Counter to={s.n} suffix={s.suffix} />
                 </div>
-                <div className="eyebrow mt-3 text-cream/45">{s.label}</div>
+                <div className="mt-3 text-[0.8125rem] text-cream/50">{s.label}</div>
               </Reveal>
             ))}
           </div>
         </div>
       </div>
 
-      {/* tech marquee */}
-      <div className="relative mt-24 overflow-hidden border-y border-cream/[0.07] py-6 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
-        <div className="flex w-max animate-marquee gap-10">
+      <div className="relative mt-20 overflow-hidden border-y border-cream/[0.07] py-5 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] sm:mt-24">
+        <div className="flex w-max animate-marquee gap-10" aria-hidden>
           {[...marquee, ...marquee].map((t, i) => (
-            <span key={i} className="flex items-center gap-10 font-serif text-2xl italic text-cream/45 sm:text-3xl">
+            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-serif text-xl italic text-cream/40 sm:text-2xl">
               {t}
-              <span className="text-xs not-italic text-gold/60">✦</span>
+              <span className="text-[0.625rem] not-italic text-gold/50">✦</span>
             </span>
           ))}
         </div>

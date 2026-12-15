@@ -14,7 +14,7 @@ const strip = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-5 break-inside-auto">
+    <section className="mt-4 break-inside-auto">
       <h2 className="mb-2 flex items-center gap-3 font-wide text-[8.5pt] font-semibold uppercase tracking-[0.28em] text-[#8a6a35]">
         {title}
         <span className="h-px flex-1 bg-[#d9cdb5]" />
@@ -25,14 +25,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export default function CVPage() {
-  const { profile, experience, projects, education, certificates, skills } = content;
+  const { profile, experience, projects, education, certificates, skills, brandWork, services } = content;
   const featured = projects.filter((p) => p.featured);
 
   return (
     <div className="min-h-screen bg-[#e9e5dd] py-10 print:bg-white print:py-0">
-      <style>{`:root { color-scheme: light; } html, body { background: #e9e5dd !important; } @page { size: A4; margin: 13mm 14mm; } @media print { html, body { background: #fff !important; } }`}</style>
+      <style>{`:root { color-scheme: light; } html, body { background: #e9e5dd !important; } @page { size: A4; margin: 11mm 14mm; } @media print { html, body { background: #fff !important; } }`}</style>
       <PrintButton />
-      <article className="mx-auto max-w-[210mm] bg-white px-[14mm] py-[13mm] font-sans text-[9.2pt] leading-[1.45] text-[#1d1d22] shadow-2xl print:max-w-none print:p-0 print:shadow-none">
+      <article className="mx-auto max-w-[210mm] bg-white px-[14mm] py-[13mm] font-sans text-[9pt] leading-[1.42] text-[#1d1d22] shadow-2xl print:max-w-none print:p-0 print:shadow-none">
         {/* header */}
         <header className="flex items-start justify-between gap-6 border-b border-[#d9cdb5] pb-4">
           <div>
@@ -95,7 +95,7 @@ export default function CVPage() {
                 </div>
                 <ul className="mt-0.5 list-disc space-y-0.5 pl-4 marker:text-[#b8935a]">
                   <li>{p.description}</li>
-                  {p.highlights.slice(0, 2).map((h, i) => (
+                  {p.highlights.filter((h) => !/^Co-founded/.test(h)).slice(0, 1).map((h, i) => (
                     <li key={i}>{h}</li>
                   ))}
                 </ul>
@@ -124,6 +124,24 @@ export default function CVPage() {
               </p>
             </div>
           </div>
+        </Section>
+
+        <Section title="Brand & creative work">
+          <p className="mb-1.5 text-[#33333b]">
+            Services: {services.map((s) => s.title).join(' · ')}.
+          </p>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-0.5">
+            {brandWork.map((b) => (
+              <li key={b.id}>
+                <span className="font-medium text-[#0b0b12]">{b.title}</span>
+                <span className="text-[#6b6b75]">
+                  {' '}
+                  · {b.kind === 'film' ? 'Promotional video' : b.kind === 'package' ? 'Brand package' : 'Brand identity'}
+                  {b.client && b.client !== 'Personal brand' && !b.title.includes(b.client.split(' ·')[0]) ? `, ${b.client.split(' ·')[0]}` : ''}
+                </span>
+              </li>
+            ))}
+          </ul>
         </Section>
 
         <Section title="Skills">

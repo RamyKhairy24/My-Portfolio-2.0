@@ -2,9 +2,9 @@
   "profile": {
     "name": "Ramy Khairy",
     "fullName": "Ramy Mahmoud Khairy",
-    "title": "Backend & Full-Stack Engineer",
-    "tagline": "I design and build the systems behind ambitious products: secure APIs, real-time dashboards and storefronts that scale.",
-    "summary": "Backend-focused full-stack engineer and Computer Science student. I build production systems end to end with ASP.NET Core, NestJS and Next.js, from Clean Architecture APIs and relational data models to payments, admin dashboards and bilingual interfaces, with attention to performance, security and maintainable code.",
+    "title": "Brand & Full-Stack Engineer",
+    "tagline": "I take your idea from a logo to a fully working product: brand identity, promotional films, websites and the business software behind them.",
+    "summary": "Co-founder of Mayfair Straps and a full-stack engineer with a strong backend focus. I handle a project end to end: logo and brand identity, brand packages and promotional videos, then the website, web app or ERP that runs the business, built with ASP.NET Core, NestJS and Next.js on secure, scalable foundations.",
     "location": "Alexandria, Egypt",
     "email": "ramykhairybuisness@gmail.com",
     "phone": "+201515817530",
@@ -18,21 +18,106 @@
       "English (B2+, IELTS 6.5)"
     ],
     "focus": [
-      "Scalable backend architecture",
-      "Payments & commerce systems",
-      "ERP & workflow automation"
+      "Brand identity & promotional films",
+      "Websites, e-commerce & web apps",
+      "ERP systems, dashboards & APIs"
     ]
   },
+  "services": [
+    {
+      "id": "brand",
+      "title": "Brand identity",
+      "description": "A logo and visual identity that makes your business recognisable: monogram, typography, colour palette and usage rules.",
+      "deliverables": [
+        "Logo & monogram",
+        "Colour & type system",
+        "Brand guidelines"
+      ]
+    },
+    {
+      "id": "package",
+      "title": "Brand packages",
+      "description": "Everything your brand needs to show up consistently, online and in print.",
+      "deliverables": [
+        "Business cards",
+        "Social media covers & posts",
+        "Print-ready files"
+      ]
+    },
+    {
+      "id": "video",
+      "title": "Promotional videos",
+      "description": "Short films that launch a product or explain a service, cut for websites, ads and social media.",
+      "deliverables": [
+        "Launch & product films",
+        "Ads in 16:9 and 9:16",
+        "Guide & walkthrough videos"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "Websites & e-commerce",
+      "description": "Fast, responsive websites and online stores that look premium and are easy for you to manage.",
+      "deliverables": [
+        "Design & development",
+        "Online payments",
+        "Admin dashboard"
+      ]
+    },
+    {
+      "id": "apps",
+      "title": "Web apps & ERP systems",
+      "description": "Custom business software that replaces spreadsheets: workflows, roles, reports and client portals.",
+      "deliverables": [
+        "ERP & CRM systems",
+        "Dashboards & reports",
+        "Role-based access"
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend & integrations",
+      "description": "Secure APIs, databases and integrations that keep everything reliable as you grow.",
+      "deliverables": [
+        "REST APIs",
+        "Databases",
+        "Payments & third-party APIs"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "title": "Discover",
+      "description": "We talk through your goals, audience and budget, and agree on a clear plan and timeline."
+    },
+    {
+      "title": "Brand",
+      "description": "Logo, colours and the look of your business, plus any promotional films you need."
+    },
+    {
+      "title": "Design & build",
+      "description": "I design the screens and build the website or system, sharing progress with you along the way."
+    },
+    {
+      "title": "Launch",
+      "description": "Domain, hosting, payments and analytics set up, tested on every screen size, then live."
+    },
+    {
+      "title": "Support",
+      "description": "Training for your team, fixes and new features as your business grows."
+    }
+  ],
   "projects": [
     {
       "id": "mayfair",
       "title": "Mayfair Straps",
       "category": "Luxury e-commerce · London",
       "year": "2026",
-      "role": "Design & full-stack engineering",
+      "role": "Co-founder · brand, films & full-stack engineering",
       "status": "live",
       "description": "A cinematic luxury storefront for illustrated, superknit and sport WHOOP straps, with prices in the visitor's own currency, Stripe checkout and a complete admin dashboard.",
       "highlights": [
+        "Co-founded the brand and created its identity, launch film and product videos alongside the store.",
         "Localised pricing: the visitor's country selects a currency, prices are converted from GBP with hourly-cached live FX rates, rounded to clean retail prices and charged in that currency through Stripe.",
         "Stripe Checkout with worldwide shipping and promo codes; an idempotent webhook records paid orders and decrements stock.",
         "Admin dashboard: product management with drag-and-drop image upload to Vercel Blob, order status and tracking, newsletter export and store settings.",
@@ -63,7 +148,7 @@
       "title": "QST Web App & ERP System",
       "category": "ISO certification body · Egypt",
       "year": "2026",
-      "role": "Full-stack engineering",
+      "role": "Full-stack engineering & promotional film",
       "status": "live",
       "description": "A bilingual English/Arabic website and the ERP that runs an ISO certification body end to end, from a client's first quote through audits to a published, verifiable certificate.",
       "highlights": [
@@ -176,7 +261,7 @@
       ],
       "link": "https://octopus-self.vercel.app",
       "github": "",
-      "image": "/pictures/Project Cards/Octopus.png",
+      "image": "/projects/octopus.webp",
       "video": "",
       "mobileVideo": "",
       "accent": "#60a5fa",
@@ -200,12 +285,69 @@
       ],
       "link": "https://ramykhairy24.github.io/My-Portfolio/",
       "github": "",
-      "image": "/pictures/Project Cards/My Portfolio 1.0.png",
+      "image": "/projects/portfolio-1.webp",
       "video": "",
       "mobileVideo": "",
       "accent": "#e8e2d6",
       "planet": "#2b2925",
       "featured": false
+    }
+  ],
+  "brandWork": [
+    {
+      "id": "rk-identity",
+      "title": "Ramy Khairy",
+      "client": "Personal brand",
+      "kind": "identity",
+      "description": "Monogram, typography, colour palette, business cards and social covers.",
+      "image": "/brand-work/rk-identity.webp",
+      "video": "",
+      "preview": "",
+      "orientation": "landscape"
+    },
+    {
+      "id": "mayfair-identity",
+      "title": "Mayfair Straps",
+      "client": "Luxury accessories · London",
+      "kind": "identity",
+      "description": "MF monogram, wordmark, colour palette and brand system for a luxury strap label.",
+      "image": "/brand-work/mf-identity.webp",
+      "video": "",
+      "preview": "",
+      "orientation": "landscape"
+    },
+    {
+      "id": "qst-ad",
+      "title": "QST launch ad",
+      "client": "QST · ISO certification",
+      "kind": "film",
+      "description": "30-second launch ad for the new QST website and its online certificate verification.",
+      "image": "/brand-work/qst-ad.webp",
+      "video": "/brand-work/qst-ad.mp4",
+      "preview": "/brand-work/qst-ad-preview.mp4",
+      "orientation": "landscape"
+    },
+    {
+      "id": "mayfair-launch",
+      "title": "Mayfair launch film",
+      "client": "Mayfair Straps",
+      "kind": "film",
+      "description": "Vertical launch film for social media introducing the brand and its signature collection.",
+      "image": "/brand-work/mayfair-launch.webp",
+      "video": "/brand-work/mayfair-launch.mp4",
+      "preview": "/brand-work/mayfair-launch-preview.mp4",
+      "orientation": "portrait"
+    },
+    {
+      "id": "mayfair-superknit",
+      "title": "Superknit collection",
+      "client": "Mayfair Straps",
+      "kind": "film",
+      "description": "Product film for the Superknit collection, made for Instagram and TikTok.",
+      "image": "/brand-work/mayfair-superknit.webp",
+      "video": "/brand-work/mayfair-superknit.mp4",
+      "preview": "/brand-work/mayfair-superknit-preview.mp4",
+      "orientation": "portrait"
     }
   ],
   "certificates": [
@@ -217,7 +359,7 @@
       "category": "professional",
       "note": "60 practical hours · Grade: Excellent",
       "link": "/certificates/icthub-internship.pdf",
-      "image": "/pictures/Certificates/ICTHub Internship.png"
+      "image": "/certificates/thumbs/icthub.webp"
     },
     {
       "id": "cib",
@@ -227,7 +369,7 @@
       "category": "professional",
       "note": "",
       "link": "/certificates/cib-internship-2025.pdf",
-      "image": "/pictures/Certificates/CIB Internship.png"
+      "image": "/certificates/thumbs/cib.webp"
     },
     {
       "id": "google-ai-pro",
@@ -237,7 +379,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/professional-cert/KXOQHK3IQZ73",
-      "image": "/pictures/Certificates/Google Ai Professional Certificate.png"
+      "image": "/certificates/thumbs/google-ai-pro.webp"
     },
     {
       "id": "meta-backend",
@@ -247,7 +389,7 @@
       "category": "development",
       "note": "",
       "link": "https://coursera.org/verify/69QQUFZCBPPZ",
-      "image": "/pictures/Certificates/Introduction To Backend Development.png"
+      "image": "/certificates/thumbs/meta-backend.webp"
     },
     {
       "id": "meta-python",
@@ -257,7 +399,7 @@
       "category": "development",
       "note": "",
       "link": "https://coursera.org/verify/LWT0B0SEP33P",
-      "image": "/pictures/Certificates/Programming In Python.png"
+      "image": "/certificates/thumbs/meta-python.webp"
     },
     {
       "id": "ibm-prompt",
@@ -267,7 +409,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/U0JQEFH6NNTX",
-      "image": "/pictures/Certificates/Introduction To Prompt Engineering.png"
+      "image": "/certificates/thumbs/ibm-prompt.webp"
     },
     {
       "id": "google-ai-fundamentals",
@@ -277,7 +419,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/3GOF13FX96AM",
-      "image": "/pictures/Certificates/Ai Fundemntals.png"
+      "image": "/certificates/thumbs/google-ai-fundamentals.webp"
     },
     {
       "id": "google-ai-apps",
@@ -287,7 +429,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/H2W8UECNX8CO",
-      "image": "/pictures/Certificates/Ai For In App Building.png"
+      "image": "/certificates/thumbs/google-ai-apps.webp"
     },
     {
       "id": "google-ai-brainstorm",
@@ -297,7 +439,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/NYYOYW7CQCIS",
-      "image": "/pictures/Certificates/Ai For BrainStorming And Planning.png"
+      "image": "/certificates/thumbs/google-ai-brainstorm.webp"
     },
     {
       "id": "google-ai-research",
@@ -307,7 +449,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/G8NJ25EQ5478",
-      "image": "/pictures/Certificates/Ai For Research And Insights.png"
+      "image": "/certificates/thumbs/google-ai-research.webp"
     },
     {
       "id": "google-ai-writing",
@@ -317,7 +459,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/DY1E6OSE8UZX",
-      "image": "/pictures/Certificates/Ai For Writing And Communication.png"
+      "image": "/certificates/thumbs/google-ai-writing.webp"
     },
     {
       "id": "google-ai-content",
@@ -327,7 +469,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/3PCBBA4G4X3E",
-      "image": "/pictures/Certificates/Ai For Content Creation.png"
+      "image": "/certificates/thumbs/google-ai-content.webp"
     },
     {
       "id": "google-ai-data",
@@ -337,7 +479,7 @@
       "category": "ai",
       "note": "",
       "link": "https://coursera.org/verify/PREDOYDTG6PN",
-      "image": "/pictures/Certificates/Ai For Data Analysis.png"
+      "image": "/certificates/thumbs/google-ai-data.webp"
     },
     {
       "id": "ielts",
@@ -347,10 +489,22 @@
       "category": "language",
       "note": "Overall band 6.5",
       "link": "/certificates/ielts-report.pdf",
-      "image": "/pictures/Certificates/IELTS Report.png"
+      "image": "/certificates/thumbs/ielts.webp"
     }
   ],
   "experience": [
+    {
+      "id": "mayfair-cofounder",
+      "role": "Co-Founder",
+      "company": "Mayfair Straps",
+      "location": "London, UK · Remote",
+      "period": "2026 – Present",
+      "points": [
+        "Co-founded a luxury WHOOP strap label and lead its brand, digital product and technology.",
+        "Created the brand identity, launch film and product videos used across the website and social media.",
+        "Designed and built the e-commerce platform: multi-currency Stripe checkout, admin dashboard and inventory."
+      ]
+    },
     {
       "id": "icthub",
       "role": "Software Engineer Intern",
@@ -386,8 +540,8 @@
       "school": "Arab Academy for Science & Technology",
       "period": "2023 – Expected 2027",
       "detail": "Alexandria, Egypt",
-      "image": "/images/arab academy for science and technology.jpg",
-      "logo": "/images/arab academy logo.jpg"
+      "image": "/images/arab-academy-for-science-and-technology.webp",
+      "logo": "/images/arab-academy-logo.webp"
     },
     {
       "id": "taymour",
@@ -395,11 +549,22 @@
       "school": "Taymour English School",
       "period": "GPA 3.8",
       "detail": "Alexandria, Egypt",
-      "image": "/images/Taymour english school.jpg",
-      "logo": "/images/logtaymour english School logo.png"
+      "image": "/images/taymour-english-school.webp",
+      "logo": "/images/logtaymour-english-school-logo.webp"
     }
   ],
   "skills": [
+    {
+      "category": "Brand & Creative",
+      "items": [
+        "Logo design",
+        "Brand identity",
+        "Brand packages",
+        "Promotional videos",
+        "Social media content",
+        "UI design"
+      ]
+    },
     {
       "category": "Languages",
       "items": [

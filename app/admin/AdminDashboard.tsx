@@ -5,6 +5,7 @@ import { AnimatePresence, Reorder, motion } from 'motion/react';
 import {
   Award,
   Check,
+  Clapperboard,
   ExternalLink,
   GripVertical,
   Loader2,
@@ -18,10 +19,13 @@ import {
   Upload,
   X,
 } from 'lucide-react';
-import { CERT_CATEGORIES, type Certificate, type Project, type SiteContent } from '@/lib/schema';
+import type { BrandWork, Certificate, Project, SiteContent } from '@/lib/schema';
+import { BRAND_KINDS, CERT_CATEGORIES } from '@/lib/constants';
+import { UPLOAD_LIMIT, canCompressVideo, compressImage, compressVideo, type Progress } from './compress';
 
 type Mode = 'github' | 'local' | 'readonly';
-type Tab = 'projects' | 'certificates';
+type Tab = 'projects' | 'brand' | 'certificates';
+const TAB_LABEL: Record<Tab, string> = { projects: 'Projects', brand: 'Brand & video', certificates: 'Certificates' };
 
 const blankProject = (): Project => ({
   id: '',
@@ -54,6 +58,18 @@ const blankCert = (): Certificate => ({
   image: '',
 });
 
+const blankBrand = (): BrandWork => ({
+  id: '',
+  title: '',
+  client: '',
+  kind: 'identity',
+  description: '',
+  image: '',
+  video: '',
+  preview: '',
+  orientation: 'landscape',
+});
+
 const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -66,16 +82,37 @@ const slugify = (s: string) =>
 const inputCls =
   'w-full rounded-xl border border-cream/10 bg-cream/[0.03] px-4 py-3 text-sm text-cream outline-none transition-colors placeholder:text-cream/25 focus:border-gold/60';
 
-function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
+function Field({ label, hint, children, group = false }: { label: string; hint?: string; children: React.ReactNode; group?: boolean }) {
+  // `group` renders a plain container, for fields that hold their own controls (an upload button is itself a <label>)
+  const Tag = group ? 'div' : 'label';
   return (
-    <label className="block">
+    <Tag className="block">
       <span className="mb-2 flex items-baseline justify-between">
         <span className="font-wide text-[10px] uppercase tracking-[0.22em] text-cream/55">{label}</span>
         {hint && <span className="text-[11px] text-cream/30">{hint}</span>}
       </span>
       {children}
-    </label>
+    </Tag>
   );
+}
+
+type UploadKind = 'image' | 'video' | 'preview' | 'pdf';
+
+async function sendFile(file: File): Promise<string> {
+  if (file.size > UPLOAD_LIMIT) throw new Error(`File is ${(file.size / 1048576).toFixed(1)} MB; the limit is 4 MB.`);
+  const fd = new FormData();
+  fd.append('file', file);
+  const res = await fetch('/api/admin/upload', { method: 'POST', body: fd }).catch(() => null);
+  const data = (await res?.json().catch(() => ({}))) as { url?: string; error?: string } | undefined;
+  if (!res?.ok || !data?.url) throw new Error(data?.error ?? 'Upload failed');
+  return data.url;
+}
+
+async function prepare(file: File, kind: UploadKind, onProgress: Progress): Promise<File> {
+  if (kind === 'image') return compressImage(file, 2400, onProgress);
+  if (kind === 'video') return compressVideo(file, { maxWidth: 1280 }, onProgress);
+  if (kind === 'preview') return compressVideo(file, { maxWidth: 720, maxSeconds: 8, audio: false, maxBitrate: 900_000 }, onProgress);
+  return file;
 }
 
 function UploadField({
@@ -84,32 +121,55 @@ function UploadField({
   onChange,
   accept,
   hint,
+  kind,
+  onPreviewMade,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   accept: string;
   hint?: string;
+  kind: UploadKind;
+  /** For full videos: also build and upload an 8-second silent preview loop. */
+  onPreviewMade?: (url: string) => void;
 }) {
+  const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const progress: Progress = (text, pct) => setStatus(pct === undefined ? text : `${text} ${pct}%`);
+
   const upload = async (file: File) => {
     setBusy(true);
     setErr('');
-    const fd = new FormData();
-    fd.append('file', file);
-    const res = await fetch('/api/admin/upload', { method: 'POST', body: fd }).catch(() => null);
-    const data = (await res?.json().catch(() => ({}))) as { url?: string; error?: string } | undefined;
-    if (res?.ok && data?.url) onChange(data.url);
-    else setErr(data?.error ?? 'Upload failed');
+    try {
+      const ready = await prepare(file, kind, progress);
+      if (ready !== file) progress(`Compressed ${(file.size / 1048576).toFixed(1)} MB → ${(ready.size / 1048576).toFixed(1)} MB. Uploading…`);
+      else progress('Uploading…');
+      onChange(await sendFile(ready));
+      if (onPreviewMade && kind === 'video') {
+        progress('Making the preview loop…');
+        const preview = await compressVideo(file, { maxWidth: 720, maxSeconds: 8, audio: false, maxBitrate: 900_000 }, progress);
+        onPreviewMade(await sendFile(preview));
+      }
+      setStatus('');
+    } catch (e) {
+      setErr((e as Error).message);
+      setStatus('');
+    }
     setBusy(false);
   };
   const isImage = /\.(png|jpe?g|webp|avif|svg)$/i.test(value);
+  const autoHint =
+    kind === 'image' ? 'any size, auto-compressed' : kind === 'pdf' ? 'PDF up to 4 MB' : canCompressVideo() ? 'any size, auto-compressed' : 'MP4 up to 4 MB';
   return (
-    <Field label={label} hint={hint}>
+    <Field label={label} hint={hint ?? autoHint} group>
       <div className="flex gap-2">
-        <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder="/path or https://…" />
-        <label className="flex flex-none cursor-pointer items-center gap-2 rounded-xl border border-cream/10 px-4 text-xs text-cream/70 transition-colors hover:border-gold/50 hover:text-gold-soft">
+        <input className={inputCls} value={value} onChange={(e) => onChange(e.target.value)} placeholder="/path or https://…" aria-label={label} />
+        <label
+          className={`flex flex-none items-center gap-2 rounded-xl border border-cream/10 px-4 text-xs text-cream/70 transition-colors hover:border-gold/50 hover:text-gold-soft ${
+            busy ? 'pointer-events-none opacity-60' : 'cursor-pointer'
+          }`}
+        >
           {busy ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
           <span className="hidden sm:inline">Upload</span>
           <input
@@ -125,6 +185,12 @@ function UploadField({
           />
         </label>
       </div>
+      {status && (
+        <p className="mt-1.5 text-xs text-gold-soft/90">
+          {status}
+          {/video/i.test(status) && ' Keep this tab open.'}
+        </p>
+      )}
       {err && <p className="mt-1.5 text-xs text-red-300/90">{err}</p>}
       {value && isImage && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -208,9 +274,9 @@ function ProjectEditor({ initial, onSave, onClose, existingIds }: { initial: Pro
           <input className={inputCls} value={p.github} onChange={(e) => set('github', e.target.value)} placeholder="https://github.com/…" />
         </Field>
       </div>
-      <UploadField label="Preview image" value={p.image} onChange={(v) => set('image', v)} accept="image/png,image/jpeg,image/webp,image/avif" hint="16:10 screenshot, ≤ 4 MB" />
-      <UploadField label="Preview video" value={p.video} onChange={(v) => set('video', v)} accept="video/mp4,video/webm" hint="landscape loop, ≤ 4 MB" />
-      <UploadField label="Phone video" value={p.mobileVideo} onChange={(v) => set('mobileVideo', v)} accept="video/mp4,video/webm" hint="vertical loop, ≤ 4 MB" />
+      <UploadField kind="image" label="Preview image" value={p.image} onChange={(v) => set('image', v)} accept="image/png,image/jpeg,image/webp,image/avif" />
+      <UploadField kind="preview" label="Preview video" value={p.video} onChange={(v) => set('video', v)} accept="video/*" hint="landscape, first 8 s used" />
+      <UploadField kind="preview" label="Phone video" value={p.mobileVideo} onChange={(v) => set('mobileVideo', v)} accept="video/*" hint="vertical, first 8 s used" />
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label="Accent colour">
           <div className="flex gap-2">
@@ -285,9 +351,67 @@ function CertEditor({ initial, onSave, onClose, existingIds }: { initial: Certif
       <Field label="Note" hint="optional, e.g. grade or hours">
         <input className={inputCls} value={c.note} onChange={(e) => set('note', e.target.value)} />
       </Field>
-      <UploadField label="Verify link or PDF" value={c.link} onChange={(v) => set('link', v)} accept="application/pdf" hint="Coursera verify URL, or upload the PDF" />
-      <UploadField label="Thumbnail image" value={c.image} onChange={(v) => set('image', v)} accept="image/png,image/jpeg,image/webp,image/avif" hint="4:3 works best" />
+      <UploadField kind="pdf" label="Verify link or PDF" value={c.link} onChange={(v) => set('link', v)} accept="application/pdf" hint="Coursera verify URL, or upload the PDF" />
+      <UploadField kind="image" label="Thumbnail image" value={c.image} onChange={(v) => set('image', v)} accept="image/png,image/jpeg,image/webp,image/avif" hint="landscape, auto-compressed" />
       <EditorActions valid={!!valid} onCancel={onClose} onSubmit={() => valid && onSave(c)} isNew={isNew} />
+    </div>
+  );
+}
+
+function BrandEditor({ initial, onSave, onClose, existingIds }: { initial: BrandWork; onSave: (b: BrandWork) => void; onClose: () => void; existingIds: string[] }) {
+  const [b, setB] = useState<BrandWork>(initial);
+  const isNew = !initial.id;
+  const set = <K extends keyof BrandWork>(k: K, v: BrandWork[K]) => setB((prev) => ({ ...prev, [k]: v }));
+  const idTaken = isNew && existingIds.includes(b.id);
+  const valid = b.id && b.title.trim() && b.image && !idTaken && (b.kind !== 'film' || b.video);
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Title *">
+          <input
+            className={inputCls}
+            value={b.title}
+            onChange={(e) => {
+              set('title', e.target.value);
+              if (isNew) set('id', slugify(e.target.value));
+            }}
+          />
+        </Field>
+        <Field label="ID *" hint={idTaken ? 'already used' : 'url-safe'}>
+          <input className={inputCls} value={b.id} disabled={!isNew} onChange={(e) => set('id', slugify(e.target.value))} />
+        </Field>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Field label="Client">
+          <input className={inputCls} value={b.client} onChange={(e) => set('client', e.target.value)} placeholder="Mayfair Straps" />
+        </Field>
+        <Field label="Type">
+          <select className={inputCls} value={b.kind} onChange={(e) => set('kind', e.target.value as BrandWork['kind'])}>
+            {BRAND_KINDS.map((k) => (
+              <option key={k.key} value={k.key}>
+                {k.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Shape">
+          <select className={inputCls} value={b.orientation} onChange={(e) => set('orientation', e.target.value as BrandWork['orientation'])}>
+            <option value="landscape">Landscape (16:10)</option>
+            <option value="portrait">Portrait (9:16)</option>
+          </select>
+        </Field>
+      </div>
+      <Field label="Description">
+        <textarea className={`${inputCls} min-h-20`} value={b.description} onChange={(e) => set('description', e.target.value)} />
+      </Field>
+      <UploadField kind="image" label="Image / poster *" value={b.image} onChange={(v) => set('image', v)} accept="image/png,image/jpeg,image/webp,image/avif" hint="logo board or video frame, auto-compressed" />
+      {b.kind === 'film' && (
+        <>
+          <UploadField kind="video" label="Full video *" value={b.video} onChange={(v) => set('video', v)} accept="video/*" hint="with sound; preview loop made automatically" onPreviewMade={(u) => set('preview', u)} />
+          <UploadField kind="preview" label="Silent preview loop" value={b.preview} onChange={(v) => set('preview', v)} accept="video/*" hint="filled in automatically" />
+        </>
+      )}
+      <EditorActions valid={!!valid} onCancel={onClose} onSubmit={() => valid && onSave(b)} isNew={isNew} />
     </div>
   );
 }
@@ -335,14 +459,14 @@ export function AdminDashboard() {
     }
     setData(json.data);
     setMode(json.mode ?? 'local');
-    setSaved(JSON.stringify({ p: json.data.projects, c: json.data.certificates }));
+    setSaved(JSON.stringify({ p: json.data.projects, c: json.data.certificates, b: json.data.brandWork }));
   }, []);
 
   useEffect(() => {
     load();
   }, [load]);
 
-  const dirty = useMemo(() => !!data && JSON.stringify({ p: data.projects, c: data.certificates }) !== saved, [data, saved]);
+  const dirty = useMemo(() => !!data && JSON.stringify({ p: data.projects, c: data.certificates, b: data.brandWork }) !== saved, [data, saved]);
 
   useEffect(() => {
     const warn = (e: BeforeUnloadEvent) => {
@@ -364,12 +488,12 @@ export function AdminDashboard() {
     const res = await fetch('/api/admin/content', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ projects: data.projects, certificates: data.certificates, message: 'update projects & certificates' }),
+      body: JSON.stringify({ projects: data.projects, certificates: data.certificates, brandWork: data.brandWork, message: 'update portfolio content' }),
     }).catch(() => null);
     const json = (await res?.json().catch(() => ({}))) as { error?: string; mode?: Mode } | undefined;
     setPublishing(false);
     if (res?.ok) {
-      setSaved(JSON.stringify({ p: data.projects, c: data.certificates }));
+      setSaved(JSON.stringify({ p: data.projects, c: data.certificates, b: data.brandWork }));
       setToast({
         ok: true,
         text: json?.mode === 'github' ? 'Published. Vercel is rebuilding; the live site updates in about a minute.' : 'Saved to content/site.json.',
@@ -403,6 +527,7 @@ export function AdminDashboard() {
 
   const setProjects = (projects: Project[]) => setData({ ...data, projects });
   const setCerts = (certificates: Certificate[]) => setData({ ...data, certificates });
+  const setBrand = (brandWork: BrandWork[]) => setData({ ...data, brandWork });
 
   const editingItem =
     editing &&
@@ -410,9 +535,13 @@ export function AdminDashboard() {
       ? editing.index === null
         ? blankProject()
         : data.projects[editing.index]
-      : editing.index === null
-        ? blankCert()
-        : data.certificates[editing.index]);
+      : editing.kind === 'brand'
+        ? editing.index === null
+          ? blankBrand()
+          : data.brandWork[editing.index]
+        : editing.index === null
+          ? blankCert()
+          : data.certificates[editing.index]);
 
   return (
     <div className="pb-32">
@@ -458,8 +587,8 @@ export function AdminDashboard() {
         )}
 
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="flex gap-2">
-            {(['projects', 'certificates'] as Tab[]).map((t) => (
+          <div className="flex flex-wrap gap-2">
+            {(['projects', 'brand', 'certificates'] as Tab[]).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
@@ -467,7 +596,7 @@ export function AdminDashboard() {
               >
                 {tab === t && <motion.span layoutId="admin-tab" className="absolute inset-0 rounded-full bg-cream" />}
                 <span className="relative">
-                  {t === 'projects' ? 'Worlds' : 'Stars'} {t === 'projects' ? data.projects.length : data.certificates.length}
+                  {TAB_LABEL[t]} {t === 'projects' ? data.projects.length : t === 'brand' ? data.brandWork.length : data.certificates.length}
                 </span>
               </button>
             ))}
@@ -476,7 +605,7 @@ export function AdminDashboard() {
             onClick={() => setEditing({ kind: tab, index: null })}
             className="flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-5 py-2.5 text-sm text-gold-soft transition-colors hover:bg-gold hover:text-void"
           >
-            <Plus size={15} /> {tab === 'projects' ? 'New project' : 'New certificate'}
+            <Plus size={15} /> {tab === 'projects' ? 'New project' : tab === 'brand' ? 'New brand / video' : 'New certificate'}
           </button>
         </div>
         <p className="mt-4 text-sm text-cream/40">Drag to reorder. The order here is the order on the site.</p>
@@ -513,6 +642,37 @@ export function AdminDashboard() {
                     onClick={() => confirm(`Delete "${p.title}"?`) && setProjects(data.projects.filter((_, j) => j !== i))}
                     className="rounded-full p-2 text-cream/30 hover:bg-red-500/10 hover:text-red-300"
                     aria-label={`Delete ${p.title}`}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </Reorder.Item>
+              ))}
+            </Reorder.Group>
+          ) : tab === 'brand' ? (
+            <Reorder.Group axis="y" values={data.brandWork} onReorder={setBrand} className="space-y-3">
+              {data.brandWork.map((b, i) => (
+                <Reorder.Item key={b.id} value={b} className="flex items-center gap-4 rounded-2xl border border-cream/[0.08] bg-cream/[0.02] p-3 pr-4 hover:border-cream/15">
+                  <GripVertical size={16} className="flex-none cursor-grab text-cream/25 active:cursor-grabbing" />
+                  <div className="relative h-14 w-24 flex-none overflow-hidden rounded-lg bg-deep">
+                    {b.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={b.image} alt="" className="h-full w-full object-cover" />
+                    )}
+                    {b.kind === 'film' && <Clapperboard size={14} className="absolute bottom-1 right-1 text-cream drop-shadow" />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-serif text-xl text-cream">{b.title}</p>
+                    <p className="truncate text-xs text-cream/40">
+                      {b.client} · {BRAND_KINDS.find((k) => k.key === b.kind)?.label}
+                    </p>
+                  </div>
+                  <button onClick={() => setEditing({ kind: 'brand', index: i })} className="rounded-full p-2 text-cream/50 hover:bg-cream/5 hover:text-cream" aria-label={`Edit ${b.title}`}>
+                    <Pencil size={15} />
+                  </button>
+                  <button
+                    onClick={() => confirm(`Delete "${b.title}"?`) && setBrand(data.brandWork.filter((_, j) => j !== i))}
+                    className="rounded-full p-2 text-cream/30 hover:bg-red-500/10 hover:text-red-300"
+                    aria-label={`Delete ${b.title}`}
                   >
                     <Trash2 size={15} />
                   </button>
@@ -569,7 +729,7 @@ export function AdminDashboard() {
             >
               <div className="mb-8 flex items-center justify-between">
                 <h2 className="font-serif text-3xl italic">
-                  {editing.index === null ? 'New' : 'Edit'} {editing.kind === 'projects' ? 'world' : 'star'}
+                  {editing.index === null ? 'New' : 'Edit'} {editing.kind === 'projects' ? 'project' : editing.kind === 'brand' ? 'brand / video' : 'certificate'}
                 </h2>
                 <button onClick={() => setEditing(null)} className="rounded-full p-2 text-cream/50 hover:text-cream" aria-label="Close editor">
                   <X size={18} />
@@ -582,6 +742,16 @@ export function AdminDashboard() {
                   onClose={() => setEditing(null)}
                   onSave={(p) => {
                     setProjects(editing.index === null ? [p, ...data.projects] : data.projects.map((x, j) => (j === editing.index ? p : x)));
+                    setEditing(null);
+                  }}
+                />
+              ) : editing.kind === 'brand' ? (
+                <BrandEditor
+                  initial={editingItem as BrandWork}
+                  existingIds={data.brandWork.map((b) => b.id)}
+                  onClose={() => setEditing(null)}
+                  onSave={(b) => {
+                    setBrand(editing.index === null ? [b, ...data.brandWork] : data.brandWork.map((x, j) => (j === editing.index ? b : x)));
                     setEditing(null);
                   }}
                 />

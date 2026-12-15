@@ -8,7 +8,7 @@ import type { Profile } from '@/lib/schema';
 import { Reveal, SplitWords } from './primitives';
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xykbpdlp';
-const TYPES = ['Website', 'Web app', 'E-commerce', 'ERP / Dashboard', 'API & Backend', 'Something else'];
+const TYPES = ['Logo & brand identity', 'Promotional video', 'Website', 'Online store', 'Web app / ERP', 'The full package'];
 
 function WhatsAppIcon({ size = 18 }: { size?: number }) {
   return (
@@ -41,17 +41,17 @@ function ContactForm() {
   };
 
   const field =
-    'peer w-full border-b border-cream/15 bg-transparent pb-3 pt-6 font-serif text-xl text-cream outline-none transition-colors placeholder:text-transparent focus:border-gold';
+    'peer w-full border-b border-cream/15 bg-transparent pb-3 pt-6 font-serif text-xl text-cream outline-none transition-colors placeholder:text-transparent focus:border-gold [font-size:max(16px,1.25rem)]';
   const label =
-    'pointer-events-none absolute left-0 top-6 font-wide text-[10px] uppercase tracking-[0.28em] text-cream/40 transition-all peer-focus:top-0 peer-focus:text-gold peer-[:not(:placeholder-shown)]:top-0';
+    'pointer-events-none absolute left-0 top-6 font-wide text-[0.625rem] uppercase tracking-[0.28em] text-cream/40 transition-all peer-focus:top-0 peer-focus:text-gold peer-[:not(:placeholder-shown)]:top-0';
 
   return (
-    <form onSubmit={submit} className="glass rounded-3xl p-6 sm:p-10">
+    <form onSubmit={submit} className="glass rounded-3xl p-5 sm:p-10">
       <AnimatePresence mode="wait">
         {status === 'sent' ? (
           <motion.div key="sent" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex min-h-[380px] flex-col items-center justify-center text-center">
             <CheckCircle2 className="h-12 w-12 text-gold" strokeWidth={1.2} />
-            <h3 className="mt-6 font-serif text-4xl italic text-cream">Signal received.</h3>
+            <h3 className="mt-6 font-serif text-4xl italic text-cream">Message received.</h3>
             <p className="mt-3 max-w-sm text-cream/55">Thank you. I&apos;ll reply within 24 hours.</p>
             <button type="button" onClick={() => setStatus('idle')} className="eyebrow mt-8 text-cream/50 hover:text-gold">
               Send another
@@ -59,22 +59,21 @@ function ContactForm() {
           </motion.div>
         ) : (
           <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <p className="eyebrow mb-4 text-cream/45">I&apos;m interested in</p>
-            <div className="mb-8 flex flex-wrap gap-2">
-              {TYPES.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => setType(t)}
-                  className={`rounded-full border px-4 py-2 text-xs transition-all ${
-                    type === t ? 'border-gold bg-gold text-void' : 'border-cream/15 text-cream/60 hover:border-cream/40'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2">
+            <fieldset className="mb-8">
+              <legend className="mb-4 text-[0.8125rem] text-cream/55">What do you need?</legend>
+              <div className="grid grid-cols-1 gap-x-6 gap-y-3 min-[420px]:grid-cols-2 sm:grid-cols-3">
+                {TYPES.map((t) => (
+                  <label key={t} className="flex cursor-pointer items-center gap-3 text-[0.875rem] text-cream/70 hover:text-cream">
+                    <input type="radio" name="projectType" value={t} checked={type === t} onChange={() => setType(t)} className="peer sr-only" />
+                    <span className="flex h-4 w-4 flex-none items-center justify-center rounded-full border border-cream/30 peer-checked:border-gold peer-focus-visible:outline peer-focus-visible:outline-1 peer-focus-visible:outline-gold">
+                      <span className={`h-2 w-2 rounded-full bg-gold transition-transform ${type === t ? 'scale-100' : 'scale-0'}`} />
+                    </span>
+                    <span className={type === t ? 'text-cream' : ''}>{t}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-2">
               <div className="relative">
                 <input id="c-name" required placeholder="Name" className={field} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                 <label htmlFor="c-name" className={label}>Your name</label>
@@ -97,9 +96,9 @@ function ContactForm() {
               <button
                 type="submit"
                 disabled={status === 'sending'}
-                className="group flex items-center gap-3 rounded-full bg-cream px-7 py-4 font-wide text-[11px] font-semibold uppercase tracking-[0.25em] text-void transition-colors hover:bg-gold-soft disabled:opacity-60"
+                className="group flex items-center gap-3 rounded-full bg-cream px-7 py-4 font-wide text-[0.6875rem] font-semibold uppercase tracking-[0.25em] text-void transition-colors hover:bg-gold-soft disabled:opacity-60"
               >
-                {status === 'sending' ? 'Transmitting…' : 'Send signal'}
+                {status === 'sending' ? 'Sending…' : 'Send message'}
                 {status === 'sending' ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} className="transition-transform group-hover:translate-x-1" />}
               </button>
             </div>
@@ -122,45 +121,41 @@ export function Contact({ profile }: { profile: Profile }) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="mb-8 flex items-center gap-4">
-            <span className="h-px w-12 bg-gold/50" />
-            <span className="eyebrow text-gold/80">06 — Send a signal</span>
+            <span className="h-px w-10 bg-gold/50" />
+            <span className="eyebrow text-gold/85">Contact</span>
           </div>
         </Reveal>
-        <div className="grid gap-14 lg:grid-cols-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="font-serif text-6xl leading-[0.92] sm:text-7xl lg:text-8xl">
+            <h2 className="font-serif text-[clamp(2.8rem,7vw,6rem)] leading-[0.95]">
               <SplitWords text="Let's build" className="block" />
               <SplitWords text="your universe." className="block italic text-gold-shine" delay={0.12} />
             </h2>
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-md text-base leading-relaxed text-cream/55">
-                Have a product, a platform or an idea that needs solid engineering? Tell me where you want to go and I&apos;ll map the
-                route.
+                Need a logo, a launch film, a website or a complete system? Tell me about your business and I&apos;ll reply within
+                24 hours with next steps.
               </p>
             </Reveal>
-            <div className="mt-10 space-y-3">
-              {channels.map((c, i) => (
-                <Reveal key={c.label} delay={0.1 + i * 0.06}>
+            <ul className="mt-10 divide-y divide-cream/10 border-y border-cream/10">
+              {channels.map((c) => (
+                <li key={c.label}>
                   <a
                     href={c.href}
                     target={c.href.startsWith('http') ? '_blank' : undefined}
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between rounded-2xl border border-cream/[0.08] bg-void/40 px-5 py-4 transition-all duration-500 hover:border-gold/40 hover:bg-gold/[0.05]"
+                    className="group flex items-center justify-between gap-4 py-4"
                   >
-                    <span className="flex items-center gap-4">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/10 text-cream/70 transition-colors group-hover:border-gold/50 group-hover:text-gold">
-                        {c.icon}
-                      </span>
-                      <span>
-                        <span className="eyebrow block text-cream/35">{c.label}</span>
-                        <span className="text-sm text-cream/85">{c.value}</span>
-                      </span>
+                    <span className="flex min-w-0 items-center gap-4">
+                      <span className="flex-none text-cream/55 transition-colors group-hover:text-gold">{c.icon}</span>
+                      <span className="w-20 flex-none text-[0.8125rem] text-cream/45">{c.label}</span>
+                      <span className="break-all text-[0.9375rem] text-cream/90">{c.value}</span>
                     </span>
-                    <ArrowUpRight size={16} className="text-cream/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
+                    <ArrowUpRight size={16} className="flex-none text-cream/30 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
                   </a>
-                </Reveal>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
           <Reveal className="lg:col-span-7" delay={0.15}>
             <ContactForm />
@@ -175,9 +170,9 @@ export function Contact({ profile }: { profile: Profile }) {
           <p className="eyebrow mt-8 text-cream/35">{profile.title} · {profile.location}</p>
         </div>
         <div className="mt-14 flex flex-col items-center justify-between gap-4 pb-[max(env(safe-area-inset-bottom),1rem)] sm:flex-row">
-          <p className="font-wide text-[10px] uppercase tracking-[0.25em] text-cream/30">© {new Date().getFullYear()} {profile.name} · Ramy&apos;s Universe</p>
-          <a href="#top" className="group flex items-center gap-2 font-wide text-[10px] uppercase tracking-[0.25em] text-cream/40 hover:text-gold">
-            Back to orbit <ArrowUp size={13} className="transition-transform group-hover:-translate-y-0.5" />
+          <p className="font-wide text-[0.625rem] uppercase tracking-[0.25em] text-cream/30">© {new Date().getFullYear()} {profile.name} · Ramy&apos;s Universe</p>
+          <a href="#top" className="group flex items-center gap-2 py-3 font-wide text-[0.625rem] uppercase tracking-[0.25em] text-cream/40 hover:text-gold">
+            Back to top <ArrowUp size={13} className="transition-transform group-hover:-translate-y-0.5" />
           </a>
         </div>
       </footer>

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { isAdmin, sameOrigin } from '@/lib/auth';
-import { certificateSchema, projectSchema } from '@/lib/schema';
+import { brandWorkSchema, certificateSchema, projectSchema } from '@/lib/schema';
 import { readContent, storeMode, writeContent } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -16,10 +16,11 @@ export async function GET() {
   }
 }
 
-/** The admin edits projects and certificates; everything else in the file is preserved. */
+/** The admin edits projects, brand work and certificates; everything else in the file is preserved. */
 const bodySchema = z.object({
   projects: z.array(projectSchema).max(60),
   certificates: z.array(certificateSchema).max(120),
+  brandWork: z.array(brandWorkSchema).max(60),
   message: z.string().trim().max(120).optional(),
 });
 
@@ -44,13 +45,13 @@ export async function PUT(req: Request) {
       { status: 400 }
     );
   }
-  const { projects, certificates, message } = parsed.data;
-  const dupe = duplicateId(projects) ?? duplicateId(certificates);
+  const { projects, certificates, brandWork, message } = parsed.data;
+  const dupe = duplicateId(projects) ?? duplicateId(certificates) ?? duplicateId(brandWork);
   if (dupe) return NextResponse.json({ error: `Duplicate id "${dupe}"` }, { status: 400 });
 
   try {
     const current = await readContent();
-    await writeContent({ ...current, projects, certificates }, `admin: ${message || 'update content'}`);
+    await writeContent({ ...current, projects, certificates, brandWork }, `admin: ${message || 'update content'}`);
     return NextResponse.json({ ok: true, mode: storeMode() });
   } catch (e) {
     return NextResponse.json({ error: (e as Error).message }, { status: 500 });

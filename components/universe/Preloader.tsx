@@ -42,7 +42,7 @@ export function Preloader() {
     }
     lockScroll(true);
     const start = performance.now();
-    const DURATION = 2300;
+    const DURATION = 1800;
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / DURATION);
@@ -55,7 +55,7 @@ export function Preloader() {
       setShow(false);
       lockScroll(false);
       signalReady();
-    }, 3000);
+    }, 2400);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(t);
@@ -78,7 +78,7 @@ export function Preloader() {
             style={{ boxShadow: '0 0 30px 8px rgba(230,210,168,0.6)' }}
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: [0, 1.4, 1, 60], opacity: [0, 1, 1, 0] }}
-            transition={{ duration: 1.5, times: [0, 0.25, 0.45, 1], ease: 'easeIn' }}
+            transition={{ duration: 1.2, times: [0, 0.25, 0.45, 1], ease: 'easeIn' }}
           />
           {/* shockwave rings */}
           {[0, 1, 2].map((i) => (
@@ -88,7 +88,7 @@ export function Preloader() {
               style={{ width: 40, height: 40 }}
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: [0, 18], opacity: [0.8, 0] }}
-              transition={{ duration: 1.8, delay: 0.55 + i * 0.18, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1.5, delay: 0.45 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
             />
           ))}
 
@@ -96,7 +96,7 @@ export function Preloader() {
             <motion.div
               initial={{ clipPath: 'circle(0% at 50% 50%)', opacity: 0 }}
               animate={{ clipPath: 'circle(75% at 50% 50%)', opacity: 1 }}
-              transition={{ duration: 1.1, delay: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="rk-mark rk-gold block h-[120px] w-[106px] sm:h-[150px] sm:w-[133px]" />
             </motion.div>
@@ -104,20 +104,20 @@ export function Preloader() {
               className="mt-8 h-px w-40 origin-center bg-gradient-to-r from-transparent via-gold/60 to-transparent"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, delay: 1.3, ease: 'easeOut' }}
+              transition={{ duration: 0.7, delay: 1.0, ease: 'easeOut' }}
             />
             <motion.p
               className="eyebrow mt-6 text-cream/60"
               initial={{ opacity: 0, letterSpacing: '0.9em' }}
               animate={{ opacity: 1, letterSpacing: '0.5em' }}
-              transition={{ duration: 1.2, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 1, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
             >
               Ramy&apos;s Universe
             </motion.p>
           </div>
 
           <div className="absolute bottom-8 left-6 right-6 flex items-end justify-between sm:bottom-10 sm:left-10 sm:right-10">
-            <span className="eyebrow text-cream/30">Initialising cosmos</span>
+            <span className="eyebrow text-cream/30">Loading</span>
             <span className="font-serif text-5xl italic tabular-nums text-cream/80 sm:text-6xl">
               {String(count).padStart(3, '0')}
             </span>

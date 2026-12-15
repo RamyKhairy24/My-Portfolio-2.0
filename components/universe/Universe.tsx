@@ -9,27 +9,31 @@ import { Hero } from './Hero';
 import { About } from './About';
 import { Worlds } from './Worlds';
 import { Journey } from './Journey';
-import { Constellations } from './Constellations';
+import { Skills } from './Skills';
+import { Process, Services } from './Services';
+import { BrandWork } from './BrandWork';
 import { Stars } from './Stars';
 import { Contact } from './Contact';
 import { PortalProvider } from './Portal';
-import { Cursor, SmoothScroll } from './primitives';
+import { SmoothScroll } from './primitives';
 
 export function Universe({ content }: { content: SiteContent }) {
-  const { profile, projects, certificates, experience, education, skills } = content;
+  const { profile, projects, certificates, experience, education, skills, services, process, brandWork } = content;
   return (
     <PortalProvider>
       <SmoothScroll />
       <Preloader />
       <Galaxy />
-      <Cursor />
       <Nav />
       <main className="grain relative z-10">
         <Hero profile={profile} worlds={projects.filter((p) => p.featured).map((p) => ({ title: p.title, accent: p.accent }))} />
         <About content={content} />
+        <Services services={services} />
         <Worlds projects={projects} />
+        <BrandWork items={brandWork} />
+        <Process process={process} />
         <Journey experience={experience} education={education} />
-        <Constellations skills={skills} />
+        <Skills skills={skills} />
         <Stars certificates={certificates} />
         <Contact profile={profile} />
       </main>
@@ -39,11 +43,11 @@ export function Universe({ content }: { content: SiteContent }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        className="fixed bottom-5 right-5 z-50 flex h-13 w-13 items-center justify-center rounded-full border border-gold/30 bg-void/80 text-gold-soft shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:bg-gold hover:text-void"
+        className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-gold/30 bg-void/80 text-gold-soft shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-md transition-colors hover:bg-gold hover:text-void"
         style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 3.4, type: 'spring', stiffness: 260, damping: 20 }}
+        transition={{ delay: 2.6, type: 'spring', stiffness: 260, damping: 20 }}
         whileHover={{ scale: 1.08 }}
         whileTap={{ scale: 0.95 }}
       >

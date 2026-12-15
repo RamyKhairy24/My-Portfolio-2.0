@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import { motion, useInView } from 'motion/react';
 
@@ -8,7 +8,7 @@ import { motion, useInView } from 'motion/react';
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -80 } });
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: 0 } });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     let raf = 0;
     const loop = (t: number) => {
@@ -24,73 +24,21 @@ export function SmoothScroll() {
   return null;
 }
 
+/** Smooth-scrolls to a section, through Lenis when it is running. */
+export function scrollToId(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
+  if (lenis) lenis.scrollTo(el, { offset: 0 });
+  else el.scrollIntoView({ behavior: 'smooth' });
+  history.replaceState(null, '', id === 'top' ? location.pathname : `#${id}`);
+}
+
 export function lockScroll(locked: boolean) {
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
   if (locked) lenis?.stop();
   else lenis?.start();
   document.documentElement.style.overflow = locked ? 'hidden' : '';
-}
-
-/* ── Custom cursor (fine pointers only) ───────────────────── */
-export function Cursor() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState('');
-  const [hover, setHover] = useState(false);
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || reduced) return;
-    setEnabled(true);
-    document.documentElement.classList.add('has-cursor');
-
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
-    const move = (e: PointerEvent) => {
-      x = e.clientX;
-      y = e.clientY;
-      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('a, button, [data-cursor]');
-      setHover(!!el);
-      setLabel(el?.dataset.cursor ?? '');
-    };
-    const loop = () => {
-      rx += (x - rx) * 0.16;
-      ry += (y - ry) * 0.16;
-      if (dot.current) dot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      if (ring.current) ring.current.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      raf = requestAnimationFrame(loop);
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    raf = requestAnimationFrame(loop);
-    return () => {
-      window.removeEventListener('pointermove', move);
-      cancelAnimationFrame(raf);
-      document.documentElement.classList.remove('has-cursor');
-    };
-  }, []);
-
-  if (!enabled) return null;
-  return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-[9998]">
-      <div ref={dot} className="absolute left-0 top-0">
-        <div className="-ml-[3px] -mt-[3px] h-[6px] w-[6px] rounded-full bg-gold" />
-      </div>
-      <div ref={ring} className="absolute left-0 top-0">
-        <div
-          className={`flex items-center justify-center rounded-full border transition-all duration-300 ease-out ${
-            label
-              ? '-ml-11 -mt-11 h-22 w-22 border-gold bg-gold/90 text-void'
-              : hover
-                ? '-ml-7 -mt-7 h-14 w-14 border-gold/80 bg-gold/5'
-                : '-ml-5 -mt-5 h-10 w-10 border-cream/30'
-          }`}
-        >
-          {label && <span className="font-wide text-[9px] font-semibold uppercase tracking-[0.25em]">{label}</span>}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 /* ── Reveal on scroll ─────────────────────────────────────── */
@@ -208,6 +156,41 @@ export function Planet({
             clipPath: 'polygon(0 50%, 100% 50%, 100% 100%, 0 100%)',
           }}
         />
+      )}
+    </div>
+  );
+}
+
+/* ── Consistent section heading ───────────────────────────── */
+export function SectionHeading({
+  eyebrow,
+  title,
+  accent,
+  intro,
+}: {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  intro?: string;
+}) {
+  return (
+    <div className="mb-14 grid grid-cols-[minmax(0,1fr)] items-end gap-6 sm:mb-20 lg:grid-cols-12 lg:gap-10">
+      <div className="lg:col-span-7">
+        <Reveal>
+          <div className="mb-6 flex items-center gap-4">
+            <span className="h-px w-10 bg-gold/50" />
+            <span className="eyebrow text-gold/85">{eyebrow}</span>
+          </div>
+        </Reveal>
+        <h2 className="font-serif text-[clamp(2.6rem,8vw,6rem)] leading-[0.95]">
+          <SplitWords text={title} className="block" />
+          {accent && <SplitWords text={accent} className="block italic text-gold-shine" delay={0.12} />}
+        </h2>
+      </div>
+      {intro && (
+        <Reveal className="lg:col-span-5" delay={0.15}>
+          <p className="max-w-md text-base leading-relaxed text-cream/60 sm:text-lg">{intro}</p>
+        </Reveal>
       )}
     </div>
   );

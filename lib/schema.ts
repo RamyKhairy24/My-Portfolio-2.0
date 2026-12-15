@@ -5,7 +5,7 @@ const urlish = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => v === '' || v.startsWith('/') || /^https?:\/\//i.test(v), {
+  .refine((v) => v === '' || (v.startsWith('/') && !v.startsWith('//')) || /^https?:\/\//i.test(v), {
     message: 'Use a path starting with / or a full https:// link',
   });
 
@@ -42,6 +42,18 @@ export const certificateSchema = z.object({
   image: urlish.default(''),
 });
 
+export const brandWorkSchema = z.object({
+  id: z.string().trim().min(1).max(60).regex(/^[a-z0-9-]+$/, 'Lowercase letters, numbers and dashes only'),
+  title: z.string().trim().min(1).max(120),
+  client: z.string().trim().max(120).default(''),
+  kind: z.enum(['identity', 'film', 'package']).default('identity'),
+  description: z.string().trim().max(400).default(''),
+  image: urlish.default(''),
+  video: urlish.default(''),
+  preview: urlish.default(''),
+  orientation: z.enum(['landscape', 'portrait']).default('landscape'),
+});
+
 const profileSchema = z.object({
   name: z.string(),
   fullName: z.string(),
@@ -62,7 +74,10 @@ const profileSchema = z.object({
 
 export const siteSchema = z.object({
   profile: profileSchema,
+  services: z.array(z.object({ id: z.string(), title: z.string(), description: z.string(), deliverables: z.array(z.string()) })),
+  process: z.array(z.object({ title: z.string(), description: z.string() })),
   projects: z.array(projectSchema).max(60),
+  brandWork: z.array(brandWorkSchema).max(60),
   certificates: z.array(certificateSchema).max(120),
   experience: z.array(
     z.object({
@@ -91,12 +106,7 @@ export const siteSchema = z.object({
 export type SiteContent = z.infer<typeof siteSchema>;
 export type Project = z.infer<typeof projectSchema>;
 export type Certificate = z.infer<typeof certificateSchema>;
+export type BrandWork = z.infer<typeof brandWorkSchema>;
 export type Profile = SiteContent['profile'];
 
-export const CERT_CATEGORIES: { key: Certificate['category']; label: string }[] = [
-  { key: 'professional', label: 'Professional' },
-  { key: 'development', label: 'Development' },
-  { key: 'ai', label: 'AI' },
-  { key: 'language', label: 'Language' },
-  { key: 'other', label: 'Other' },
-];
+export { BRAND_KINDS, CERT_CATEGORIES } from './constants';
