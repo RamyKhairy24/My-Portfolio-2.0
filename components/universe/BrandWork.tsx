@@ -32,7 +32,7 @@ function Preview({ src, poster, alt }: { src: string; poster: string; alt: strin
 }
 
 function Tile({ item, onPlay }: { item: Item; onPlay: (i: Item) => void }) {
-  const isFilm = item.kind === 'film' && !!item.video;
+  const isFilm = !!item.video;
   const portrait = item.orientation === 'portrait';
   const media = (
     <div className={`relative overflow-hidden rounded-2xl border border-cream/10 bg-deep ${portrait ? 'aspect-[9/16]' : 'aspect-[16/10]'}`}>
@@ -115,24 +115,33 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
 export function BrandWork({ items }: { items: Item[] }) {
   const [playing, setPlaying] = useState<Item | null>(null);
   const close = useCallback(() => setPlaying(null), []);
-  const identities = items.filter((i) => !(i.kind === 'film' && i.video));
-  const films = items.filter((i) => i.kind === 'film' && i.video);
-  const landscapeFilms = films.filter((f) => f.orientation === 'landscape');
-  const portraitFilms = films.filter((f) => f.orientation === 'portrait');
+  const identities = items.filter((i) => !i.video);
+  const landscapeFilms = items.filter((i) => i.video && i.orientation === 'landscape');
+  const portraitFilms = items.filter((i) => i.video && i.orientation === 'portrait');
 
   return (
     <section id="brand" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Brand & video"
-          title="Brands and"
-          accent="films I've made."
-          intro="Logos, identities and promotional films, created for the same businesses whose websites I build, so everything looks and feels like one brand."
+          title="Brands, films"
+          accent="& tutorials."
+          intro="Logos, product designs, promotional films and the tutorial videos I hand over with every project, made for the same businesses whose websites I build."
         />
 
         {identities.length > 0 && (
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-2">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-2 xl:grid-cols-3">
             {identities.map((it, i) => (
+              <Reveal key={it.id} delay={(i % 3) * 0.08}>
+                <Tile item={it} onPlay={setPlaying} />
+              </Reveal>
+            ))}
+          </div>
+        )}
+
+        {landscapeFilms.length > 0 && (
+          <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-2">
+            {landscapeFilms.map((it, i) => (
               <Reveal key={it.id} delay={(i % 2) * 0.08}>
                 <Tile item={it} onPlay={setPlaying} />
               </Reveal>
@@ -140,20 +149,13 @@ export function BrandWork({ items }: { items: Item[] }) {
           </div>
         )}
 
-        {films.length > 0 && (
-          <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-12">
-            {landscapeFilms.map((it) => (
-              <Reveal key={it.id} className="lg:col-span-6">
+        {portraitFilms.length > 0 && (
+          <div className="mt-16 grid grid-cols-2 gap-5 sm:gap-8 lg:grid-cols-3">
+            {portraitFilms.map((it, i) => (
+              <Reveal key={it.id} delay={(i % 3) * 0.08}>
                 <Tile item={it} onPlay={setPlaying} />
               </Reveal>
             ))}
-            <div className="grid grid-cols-2 gap-5 sm:gap-8 lg:col-span-6">
-              {portraitFilms.map((it, i) => (
-                <Reveal key={it.id} delay={i * 0.08}>
-                  <Tile item={it} onPlay={setPlaying} />
-                </Reveal>
-              ))}
-            </div>
           </div>
         )}
       </div>

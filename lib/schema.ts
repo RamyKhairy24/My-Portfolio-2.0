@@ -46,7 +46,7 @@ export const brandWorkSchema = z.object({
   id: z.string().trim().min(1).max(60).regex(/^[a-z0-9-]+$/, 'Lowercase letters, numbers and dashes only'),
   title: z.string().trim().min(1).max(120),
   client: z.string().trim().max(120).default(''),
-  kind: z.enum(['identity', 'film', 'package']).default('identity'),
+  kind: z.enum(['identity', 'package', 'product', 'film', 'tutorial']).default('identity'),
   description: z.string().trim().max(400).default(''),
   image: urlish.default(''),
   video: urlish.default(''),

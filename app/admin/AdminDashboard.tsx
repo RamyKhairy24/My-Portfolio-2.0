@@ -363,7 +363,8 @@ function BrandEditor({ initial, onSave, onClose, existingIds }: { initial: Brand
   const isNew = !initial.id;
   const set = <K extends keyof BrandWork>(k: K, v: BrandWork[K]) => setB((prev) => ({ ...prev, [k]: v }));
   const idTaken = isNew && existingIds.includes(b.id);
-  const valid = b.id && b.title.trim() && b.image && !idTaken && (b.kind !== 'film' || b.video);
+  const needsVideo = b.kind === 'film' || b.kind === 'tutorial';
+  const valid = b.id && b.title.trim() && b.image && !idTaken && (!needsVideo || b.video);
   return (
     <div className="space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
@@ -405,7 +406,7 @@ function BrandEditor({ initial, onSave, onClose, existingIds }: { initial: Brand
         <textarea className={`${inputCls} min-h-20`} value={b.description} onChange={(e) => set('description', e.target.value)} />
       </Field>
       <UploadField kind="image" label="Image / poster *" value={b.image} onChange={(v) => set('image', v)} accept="image/png,image/jpeg,image/webp,image/avif" hint="logo board or video frame, auto-compressed" />
-      {b.kind === 'film' && (
+      {needsVideo && (
         <>
           <UploadField kind="video" label="Full video *" value={b.video} onChange={(v) => set('video', v)} accept="video/*" hint="with sound; preview loop made automatically" onPreviewMade={(u) => set('preview', u)} />
           <UploadField kind="preview" label="Silent preview loop" value={b.preview} onChange={(v) => set('preview', v)} accept="video/*" hint="filled in automatically" />
@@ -658,7 +659,7 @@ export function AdminDashboard() {
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={b.image} alt="" className="h-full w-full object-cover" />
                     )}
-                    {b.kind === 'film' && <Clapperboard size={14} className="absolute bottom-1 right-1 text-cream drop-shadow" />}
+                    {b.video && <Clapperboard size={14} className="absolute bottom-1 right-1 text-cream drop-shadow" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-serif text-xl text-cream">{b.title}</p>

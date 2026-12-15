@@ -1,0 +1,106 @@
+{
+  "viewport": {
+    "w": 1600,
+    "h": 1000,
+    "scale": 1.2
+  },
+  "steps": [
+    {
+      "name": "01-login",
+      "target": {
+        "x": 800,
+        "y": 640.34375
+      },
+      "caption": "Sign in to your dashboard with your password",
+      "zoom": null
+    },
+    {
+      "name": "02-dashboard",
+      "target": {
+        "x": 1283.5,
+        "y": 131.5
+      },
+      "caption": "All your projects in one list: drag to reorder, star to feature",
+      "zoom": null
+    },
+    {
+      "name": "03-editor",
+      "target": {
+        "x": 1081,
+        "y": 146
+      },
+      "caption": "Click \"New project\" and give it a title",
+      "zoom": {
+        "x": 900,
+        "y": 80,
+        "w": 700,
+        "h": 420
+      }
+    },
+    {
+      "name": "04-details",
+      "target": {
+        "x": 1221,
+        "y": 431.5
+      },
+      "caption": "Describe it in plain words: what it does and who it is for",
+      "zoom": {
+        "x": 900,
+        "y": 160,
+        "w": 700,
+        "h": 440
+      }
+    },
+    {
+      "name": "05-media",
+      "target": {
+        "x": 1519.703125,
+        "y": 594
+      },
+      "caption": "Upload a screenshot or video: it is compressed for you automatically",
+      "zoom": {
+        "x": 1300,
+        "y": 300,
+        "w": 600,
+        "h": 520
+      }
+    },
+    {
+      "name": "06-add",
+      "target": {
+        "x": 1518.9296875,
+        "y": 948
+      },
+      "caption": "Press \"Add\" to place it on your list",
+      "zoom": {
+        "x": 1200,
+        "y": 700,
+        "w": 800,
+        "h": 300
+      }
+    },
+    {
+      "name": "07-publish",
+      "target": {
+        "x": 1068.9609375,
+        "y": 953
+      },
+      "caption": "Review, then press \"Publish\"",
+      "zoom": {
+        "x": 650,
+        "y": 820,
+        "w": 950,
+        "h": 180
+      }
+    },
+    {
+      "name": "08-live",
+      "target": {
+        "x": 800,
+        "y": 125
+      },
+      "caption": "Done. Your website updates by itself in about a minute",
+      "zoom": null
+    }
+  ]
+}

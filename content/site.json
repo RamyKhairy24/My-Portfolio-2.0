@@ -4,7 +4,7 @@
     "fullName": "Ramy Mahmoud Khairy",
     "title": "Brand & Full-Stack Engineer",
     "tagline": "I take your idea from a logo to a fully working product: brand identity, promotional films, websites and the business software behind them.",
-    "summary": "Co-founder of Mayfair Straps and a full-stack engineer with a strong backend focus. I handle a project end to end: logo and brand identity, brand packages and promotional videos, then the website, web app or ERP that runs the business, built with ASP.NET Core, NestJS and Next.js on secure, scalable foundations.",
+    "summary": "Full-stack engineer with a strong backend focus. I build websites, web apps and ERP systems end to end with ASP.NET Core, NestJS and Next.js, on secure and scalable foundations, and I can handle everything around them: logo and brand identity, brand packages, promotional videos and a tutorial video that teaches your team how to use the finished product.",
     "location": "Alexandria, Egypt",
     "email": "ramykhairybuisness@gmail.com",
     "phone": "+201515817530",
@@ -18,42 +18,12 @@
       "English (B2+, IELTS 6.5)"
     ],
     "focus": [
-      "Brand identity & promotional films",
       "Websites, e-commerce & web apps",
-      "ERP systems, dashboards & APIs"
+      "ERP systems, dashboards & APIs",
+      "Brand identity, films & tutorials"
     ]
   },
   "services": [
-    {
-      "id": "brand",
-      "title": "Brand identity",
-      "description": "A logo and visual identity that makes your business recognisable: monogram, typography, colour palette and usage rules.",
-      "deliverables": [
-        "Logo & monogram",
-        "Colour & type system",
-        "Brand guidelines"
-      ]
-    },
-    {
-      "id": "package",
-      "title": "Brand packages",
-      "description": "Everything your brand needs to show up consistently, online and in print.",
-      "deliverables": [
-        "Business cards",
-        "Social media covers & posts",
-        "Print-ready files"
-      ]
-    },
-    {
-      "id": "video",
-      "title": "Promotional videos",
-      "description": "Short films that launch a product or explain a service, cut for websites, ads and social media.",
-      "deliverables": [
-        "Launch & product films",
-        "Ads in 16:9 and 9:16",
-        "Guide & walkthrough videos"
-      ]
-    },
     {
       "id": "web",
       "title": "Websites & e-commerce",
@@ -83,6 +53,46 @@
         "Databases",
         "Payments & third-party APIs"
       ]
+    },
+    {
+      "id": "tutorials",
+      "title": "Training & tutorial videos",
+      "description": "Every project ends with a clear video tutorial, so you and your team can run the new system with confidence from day one.",
+      "deliverables": [
+        "Step-by-step video guides",
+        "Arabic & English",
+        "Handover session"
+      ]
+    },
+    {
+      "id": "brand",
+      "title": "Brand identity",
+      "description": "A logo and visual identity that makes your business recognisable: monogram, typography, colour palette and usage rules.",
+      "deliverables": [
+        "Logo & monogram",
+        "Colour & type system",
+        "Brand guidelines"
+      ]
+    },
+    {
+      "id": "package",
+      "title": "Brand packages",
+      "description": "Everything your brand needs to show up consistently, online and in print.",
+      "deliverables": [
+        "Business cards",
+        "Social media covers & posts",
+        "Print-ready files"
+      ]
+    },
+    {
+      "id": "video",
+      "title": "Promotional videos",
+      "description": "Short films that launch a product or explain a service, cut for websites, ads and social media.",
+      "deliverables": [
+        "Launch & product films",
+        "Ads in 16:9 and 9:16",
+        "Guide & walkthrough videos"
+      ]
     }
   ],
   "process": [
@@ -104,7 +114,7 @@
     },
     {
       "title": "Support",
-      "description": "Training for your team, fixes and new features as your business grows."
+      "description": "A tutorial video and training for your team, then fixes and new features as your business grows."
     }
   ],
   "projects": [
@@ -295,6 +305,28 @@
   ],
   "brandWork": [
     {
+      "id": "mayfair-identity",
+      "title": "Mayfair Straps",
+      "client": "Luxury accessories · London",
+      "kind": "identity",
+      "description": "MF monogram, wordmark, colour palette and brand system for a luxury strap label.",
+      "image": "/brand-work/mf-identity.webp",
+      "video": "",
+      "preview": "",
+      "orientation": "landscape"
+    },
+    {
+      "id": "vice-city-vibes-design",
+      "title": "Vice City Vibes",
+      "client": "Mayfair Straps · Special edition",
+      "kind": "product",
+      "description": "A special-edition strap I designed when GTA VI came out: a neon sunset, palms and skyline printed edge to edge, inspired by the Vice City aesthetic.",
+      "image": "/brand-work/vice-identity.webp",
+      "video": "",
+      "preview": "",
+      "orientation": "landscape"
+    },
+    {
       "id": "rk-identity",
       "title": "Ramy Khairy",
       "client": "Personal brand",
@@ -306,14 +338,14 @@
       "orientation": "landscape"
     },
     {
-      "id": "mayfair-identity",
-      "title": "Mayfair Straps",
-      "client": "Luxury accessories · London",
-      "kind": "identity",
-      "description": "MF monogram, wordmark, colour palette and brand system for a luxury strap label.",
-      "image": "/brand-work/mf-identity.webp",
-      "video": "",
-      "preview": "",
+      "id": "tutorial-admin",
+      "title": "How to add a project",
+      "client": "Ramy’s Universe admin",
+      "kind": "tutorial",
+      "description": "Every project ships with a tutorial like this one. Client tutorials stay private, so this one walks through my own portfolio dashboard.",
+      "image": "/brand-work/tutorial-admin.webp",
+      "video": "/brand-work/tutorial-admin.mp4",
+      "preview": "/brand-work/tutorial-admin-preview.mp4",
       "orientation": "landscape"
     },
     {
@@ -326,6 +358,17 @@
       "video": "/brand-work/qst-ad.mp4",
       "preview": "/brand-work/qst-ad-preview.mp4",
       "orientation": "landscape"
+    },
+    {
+      "id": "vice-city-vibes-film",
+      "title": "Vice City Vibes film",
+      "client": "Mayfair Straps · Special edition",
+      "kind": "film",
+      "description": "Launch film for the special edition: neon title, sunset city and the strap reveal, designed and animated by me.",
+      "image": "/brand-work/vice-city-vibes.webp",
+      "video": "/brand-work/vice-city-vibes.mp4",
+      "preview": "/brand-work/vice-city-vibes-preview.mp4",
+      "orientation": "portrait"
     },
     {
       "id": "mayfair-launch",
@@ -494,18 +537,6 @@
   ],
   "experience": [
     {
-      "id": "mayfair-cofounder",
-      "role": "Co-Founder",
-      "company": "Mayfair Straps",
-      "location": "London, UK · Remote",
-      "period": "2026 – Present",
-      "points": [
-        "Co-founded a luxury WHOOP strap label and lead its brand, digital product and technology.",
-        "Created the brand identity, launch film and product videos used across the website and social media.",
-        "Designed and built the e-commerce platform: multi-currency Stripe checkout, admin dashboard and inventory."
-      ]
-    },
-    {
       "id": "icthub",
       "role": "Software Engineer Intern",
       "company": "ICTHub Egypt for Technology and Training",
@@ -554,17 +585,6 @@
     }
   ],
   "skills": [
-    {
-      "category": "Brand & Creative",
-      "items": [
-        "Logo design",
-        "Brand identity",
-        "Brand packages",
-        "Promotional videos",
-        "Social media content",
-        "UI design"
-      ]
-    },
     {
       "category": "Languages",
       "items": [
@@ -640,6 +660,18 @@
         "Async & Multithreading",
         "JWT & OAuth 2.0",
         "Role-based Access"
+      ]
+    },
+    {
+      "category": "Brand & Creative",
+      "items": [
+        "Logo design",
+        "Brand identity",
+        "Brand packages",
+        "Product design",
+        "Promotional videos",
+        "Tutorial videos",
+        "UI design"
       ]
     }
   ]
