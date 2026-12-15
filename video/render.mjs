@@ -56,7 +56,7 @@ const m = first.match(/^(.*?)(\d+)\.jpeg$/);
 const pattern = path.join(frameDir, `${m[1]}%0${m[2].length}d.jpeg`);
 const audio = path.join(OUT, 'audio', `${ID}.wav`);
 mkdirSync(FINAL, { recursive: true });
-const output = ID === 'launch' ? path.join(FINAL, 'Ramys-Universe-Launch.mp4') : path.join(OUT, `${ID}.mp4`);
+const output = ID === 'launch' ? path.join(FINAL, 'Ramys-Universe-Launch.mp4') : ID === 'earth' ? path.join(FINAL, 'Ramys-Universe-From-Alexandria.mp4') : path.join(OUT, `${ID}.mp4`);
 const ff = spawnSync(
   'ffmpeg',
   [

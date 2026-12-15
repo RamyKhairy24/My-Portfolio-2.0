@@ -36,7 +36,7 @@ function Tile({ item, onPlay }: { item: Item; onPlay: (i: Item) => void }) {
   const isFilm = !!item.video;
   const portrait = item.orientation === 'portrait';
   const media = (
-    <div className={`relative overflow-hidden rounded-2xl border border-cream/10 bg-deep ${portrait ? 'aspect-[9/16]' : 'aspect-[16/10]'}`}>
+    <div className={`relative overflow-hidden rounded-2xl border border-cream/10 bg-deep ${portrait ? 'aspect-[9/16]' : item.video ? 'aspect-video' : 'aspect-[16/10]'}`}>
       {isFilm && item.preview ? (
         <Preview src={item.preview} poster={item.image} alt={item.title} />
       ) : (

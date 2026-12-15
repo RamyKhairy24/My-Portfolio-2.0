@@ -171,7 +171,7 @@ const Hook: React.FC = () => {
 };
 
 /* ─────────────────────────────── big bang + title ─────────────────────────────── */
-const Eclipse: React.FC<{ size: number; draw: number; shine: number }> = ({ size, draw, shine }) => (
+export const Eclipse: React.FC<{ size: number; draw: number; shine: number }> = ({ size, draw, shine }) => (
   <div style={{ position: 'relative', width: size, height: size, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
     <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 50% 45%, #0d0d15 0%, #07070b 62%, #050508 100%)', boxShadow: '0 0 0 2px rgba(230,210,168,0.3), 0 0 120px 24px rgba(201,169,110,0.4), inset 0 0 70px rgba(0,0,0,0.9)' }} />
     <div style={{ position: 'relative', zIndex: 1 }}>
@@ -517,7 +517,7 @@ const PortalRing: React.FC = () => {
 };
 
 /* ─────────────────────────────────── outro ─────────────────────────────────── */
-const Outro: React.FC = () => {
+export const Outro: React.FC = () => {
   const f = useCurrentFrame(); // 0 = T.portal (150 frames)
   const cta = tw(f, [50, 66], [0, 1], Easing.out(Easing.back(1.8)));
   return (

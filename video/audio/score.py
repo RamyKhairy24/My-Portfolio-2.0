@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from engine import (  # noqa: E402
     music as lounge,
     IR, IR_BIG, SR, bp, clap, env_adsr, fm_bell, hat, hp, impact, kick, lp, midi, pad_chord, place, pop,
-    reverb, riser, shaker, shimmer, sub, supersaw, tick, whoosh, master, rng,
+    reverb, riser, shaker, shimmer, sub, supersaw, tick, whoosh, master, rng, sweep_filter,
 )
 
 FPS = 30
@@ -192,11 +192,108 @@ def build_tutorial(frames=822, intro=60, per=84, steps=8):
     return master(mus * 0.5 + reverb(fx, IR, 0.15), dur)
 
 
+def braam(level=1.0, dur=3.2):
+    """Cinematic low brass hit: detuned saws on A, opening filter, saturated, long tail."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    x = np.zeros((n, 2))
+    for m in (33, 40, 45, 52):
+        x += supersaw(midi(m), dur, voices=7, detune=0.22) * (1.0 if m < 46 else 0.5)
+    x = sweep_filter(x, 180, 2400, kind="low")
+    x = np.tanh(x * 2.2) * np.exp(-t * 0.9)[:, None] * np.minimum(1, t / 0.03)[:, None]
+    return reverb(x, IR_BIG, 0.35) * 0.55 * level
+
+
+def air(dur=4.0, level=1.0):
+    """Wind rushing past — the fall through the atmosphere."""
+    n = int(dur * SR)
+    tt = np.linspace(0, 1, n)
+    x = sweep_filter(rng.standard_normal((n, 2)), 300, 2200, "band", q=0.7)
+    return x / (np.abs(x).max() + 1e-9) * (np.sin(np.pi * tt) ** 1.5)[:, None] * 0.6 * level
+
+
+def build_earth():
+    """Score for the 'From Alexandria' Earth-zoom ad (cues in frames, see src/EarthAd.tsx → E)."""
+    RISE, DIVE, CITY, REACH, WARP, OUT = 90, 270, 420, 540, 720, 790
+    n = int((DUR + 3) * SR)
+    pads, bells, bass, drums, synth, fx = (np.zeros((n, 2)) for _ in range(6))
+    # dark drone + heartbeat under the cold open
+    place(pads, pad_chord([33, 45, 52, 57], f(RISE) + 1.5, 0.05), 0, 0.5)
+    for k in range(3):
+        place(bass, sub(midi(33), 0.4), 0.2 + k * 1.0, 0.45)
+        place(bass, sub(midi(33), 0.3), 0.45 + k * 1.0, 0.3)
+    place(fx, riser(f(RISE) - 0.6, 0.55), 0.6)
+    # sunrise: the braam + light
+    place(fx, braam(1.0), f(RISE))
+    place(fx, impact(0.8), f(RISE))
+    place(fx, shimmer(0.7, 76), f(RISE) + 0.3)
+    # orbit: evolving pads (Am · F · C · G at half speed) with sparse bells
+    t, ci = f(RISE), 0
+    while t < f(REACH):
+        root, notes = CHORDS[ci % 4]
+        place(pads, pad_chord(notes, 2 * BAR + 1.0, 0.55 if t < f(DIVE) else 0.8), t, 0.34)
+        place(bass, sub(midi(root - 12), 2 * BAR * 0.9), t, 0.22)
+        t += 2 * BAR
+        ci += 1
+    for k in range(10):
+        place(bells, fm_bell(midi([81, 76, 84, 79, 88][k % 5]), 2.4, bright=0.7), f(RISE) + 1.2 + k * 0.55, 0.1, ((k % 3) - 1) * 0.6)
+    # coordinates ticking while the target locks
+    for k in range(int((f(DIVE + 90) - f(RISE + 40)) / 0.25)):
+        place(fx, tick(0.35 if k % 4 else 0.6), f(RISE + 40) + k * 0.25, 1.0, 0.4 if k % 2 else -0.4)
+    # the dive: wind, cloud rush, level whooshes
+    place(fx, reverse_swell(1.2, 0.5), f(DIVE) - 1.2)
+    place(fx, whoosh(1.0, False, 0.8), f(DIVE))
+    place(fx, air(f(CITY) - f(DIVE) + 0.6, 0.9), f(DIVE))
+    place(fx, whoosh(1.2, True, 0.9), f(DIVE + 38))
+    for fr in (DIVE + 90, DIVE + 120, CITY - 12):
+        place(fx, whoosh(0.6, True, 0.5), f(fr))
+    # Alexandria: the pin lands
+    place(fx, impact(1.0), f(CITY + 34))
+    place(fx, crash(0.5), f(CITY + 34))
+    place(fx, shimmer(0.9, 81), f(CITY + 40))
+    place(fx, pop(0.8), f(CITY + 58))
+    place(pads, pad_chord([57, 60, 64, 71, 76], 4.5, 1.0), f(CITY + 34), 0.32)
+    # the reach: pull back + pulse
+    place(fx, whoosh(1.0, True, 0.9), f(REACH + 20))
+    place(fx, air(1.6, 0.6), f(REACH + 30))
+    tt, b = f(REACH + 40), 0
+    while tt < f(WARP):
+        root, notes = CHORDS[int(round(tt / BAR)) % 4]
+        place(drums, kick(0.9), tt, 0.6)
+        if b % 2 == 1:
+            place(drums, clap(), tt, 0.3)
+        place(drums, hat(), tt + BEAT / 2, 0.22, 0.3)
+        place(bass, sub(midi(root - 12), BEAT * 0.6), tt, 0.42)
+        for s16 in range(4):
+            place(synth, pluck(midi(notes[(b * 4 + s16) % 4] + 12)), tt + s16 * BEAT / 4, 0.07, ((s16 % 2) - 0.5) * 0.8)
+        tt += BEAT
+        b += 1
+    for d in (70, 84, 96):  # arcs and cards
+        place(fx, whoosh(0.5, True, 0.5), f(REACH + d))
+        place(fx, pop(0.6), f(REACH + d + 26))
+    # warp out to the universe
+    place(fx, riser(1.4, 0.8), f(WARP) - 1.0)
+    place(fx, whoosh(1.4, True, 1.0), f(WARP))
+    place(fx, reverse_swell(1.0, 0.6), f(OUT) - 1.0)
+    # finale
+    place(fx, braam(0.8, 3.6), f(OUT))
+    place(fx, impact(0.9), f(OUT))
+    place(fx, shimmer(1.0, 81), f(OUT) + 0.2)
+    place(fx, pop(0.8), f(OUT + 50))
+    place(pads, pad_chord([57, 60, 64, 71, 76], 4.0, 1.0), f(OUT), 0.5)
+    place(bass, sub(midi(33), 3.0), f(OUT), 0.5)
+    for k2, m in enumerate([81, 84, 88, 93, 88]):
+        place(bells, fm_bell(midi(m), 2.2, bright=0.9), f(OUT) + 0.6 + k2 * 0.3, 0.13, ((k2 % 3) - 1) * 0.5)
+    pads = pads - 0.45 * bp(pads, 260, 700)
+    mix = reverb(pads, IR_BIG, 0.5) + reverb(bells, IR_BIG, 0.55) + bass + reverb(drums, IR, 0.12) + reverb(synth, IR, 0.3)
+    return master(mix * 0.6 + reverb(fx, IR, 0.12), DUR)
+
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "out/audio"
     os.makedirs(out, exist_ok=True)
-    only = sys.argv[2] if len(sys.argv) > 2 else "launch,tutorial"
-    for name, fn in (("launch", build), ("tutorial", build_tutorial)):
+    only = sys.argv[2] if len(sys.argv) > 2 else "launch,tutorial,earth"
+    for name, fn in (("launch", build), ("tutorial", build_tutorial), ("earth", build_earth)):
         if name not in only.split(","):
             continue
         x = fn()
