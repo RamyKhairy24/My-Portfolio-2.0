@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { Play, X } from 'lucide-react';
 import type { BrandWork as Item } from '@/lib/schema';
@@ -81,9 +82,12 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
     };
   }, [onClose]);
   const portrait = item.orientation === 'portrait';
-  return (
+  // Rendered into <body> so it sits above the fixed header and floating buttons
+  // (inside <main> it was trapped under them and the close button couldn't be clicked).
+  return createPortal(
     <motion.div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-4 bg-black/92 px-4 backdrop-blur-md"
+      style={{ paddingTop: 'max(env(safe-area-inset-top), 4.5rem)', paddingBottom: 'max(env(safe-area-inset-bottom), 1rem)' }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -92,8 +96,14 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
       aria-modal="true"
       aria-label={item.title}
     >
-      <button onClick={onClose} className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-cream/20 text-cream hover:border-gold" aria-label="Close video">
-        <X size={18} />
+      <button
+        onClick={onClose}
+        autoFocus
+        className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full border border-cream/30 bg-void/70 text-cream backdrop-blur transition-colors hover:border-gold hover:text-gold"
+        style={{ top: 'max(env(safe-area-inset-top), 1rem)' }}
+        aria-label="Close video"
+      >
+        <X size={20} />
       </button>
       <motion.video
         key={item.id}
@@ -106,9 +116,16 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
         initial={{ scale: 0.94, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className={`rounded-xl bg-black shadow-2xl ${portrait ? 'max-h-[88svh] w-auto max-w-full' : 'max-h-[85svh] w-full max-w-5xl'}`}
+        className={`min-h-0 rounded-xl bg-black shadow-2xl ${portrait ? 'max-h-full w-auto max-w-full' : 'max-h-full w-full max-w-5xl'}`}
       />
-    </motion.div>
+      <button
+        onClick={onClose}
+        className="flex flex-none items-center gap-2 rounded-full bg-cream px-7 py-3 text-[0.875rem] font-semibold text-void transition-colors hover:bg-gold-soft"
+      >
+        <X size={16} /> Close
+      </button>
+    </motion.div>,
+    document.body
   );
 }
 
