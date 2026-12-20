@@ -246,7 +246,7 @@
       "link": "https://gameshubeg.vercel.app",
       "github": "",
       "image": "/projects/gameshub-home.webp",
-      "video": "/projects/gameshub-preview.mp4",
+      "video": "/projects/gameshub-loop.mp4",
       "mobileVideo": "",
       "accent": "#a855f7",
       "planet": "#2a1250",
@@ -673,7 +673,7 @@
       "id": "ngi",
       "role": "Flutter Development Intern",
       "company": "NextGen Institute (NGI)",
-      "location": "Egypt",
+      "location": "Remote",
       "period": "October 2026 – November 2026",
       "points": [
         "Built cross-platform mobile apps with Flutter and Dart over 30 hours of hands-on training.",
