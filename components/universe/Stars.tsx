@@ -59,7 +59,7 @@ export function Stars({ certificates }: { certificates: Certificate[] }) {
           eyebrow="Certificates"
           title="Proof of"
           accent="the craft."
-          intro="Professional training and certifications from CIB, ICTHub, Google, Meta and IBM. Click any certificate to verify it."
+          intro="Professional training and certifications from CIB, ICTHub, NextGen Institute, Google, Meta and IBM. Click any certificate to verify it."
         />
 
         <div className="mb-10 flex flex-wrap gap-x-7 gap-y-1 border-b border-cream/10 pb-2" role="tablist" aria-label="Filter certificates">

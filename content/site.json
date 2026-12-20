@@ -518,6 +518,16 @@
   ],
   "certificates": [
     {
+      "id": "ngi-flutter",
+      "title": "Flutter Development Internship",
+      "issuer": "NextGen Institute (NGI)",
+      "date": "2026",
+      "category": "professional",
+      "note": "30 training hours · ID NGI-FL-047",
+      "link": "/certificates/ngi-flutter-internship.pdf",
+      "image": "/certificates/thumbs/ngi-flutter.webp"
+    },
+    {
       "id": "icthub",
       "title": "Web Development Training",
       "issuer": "ICTHub Egypt",
@@ -660,6 +670,19 @@
   ],
   "experience": [
     {
+      "id": "ngi",
+      "role": "Flutter Development Intern",
+      "company": "NextGen Institute (NGI)",
+      "location": "Egypt",
+      "period": "October 2026 – November 2026",
+      "points": [
+        "Built cross-platform mobile apps with Flutter and Dart over 30 hours of hands-on training.",
+        "Designed clean, responsive interfaces from Flutter widgets.",
+        "Managed app state and structured code to stay maintainable as apps grow.",
+        "Turned ideas into working mobile apps from a single codebase."
+      ]
+    },
+    {
       "id": "icthub",
       "role": "Software Engineer Intern",
       "company": "ICTHub Egypt for Technology and Training",
@@ -718,6 +741,7 @@
         "Python",
         "Java",
         "Kotlin",
+        "Dart",
         "C / C++",
         "HTML & CSS"
       ]
@@ -742,6 +766,7 @@
       "items": [
         "Next.js",
         "React",
+        "Flutter",
         "Tailwind CSS",
         "Motion",
         "Radix UI",
